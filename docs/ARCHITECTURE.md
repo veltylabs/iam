@@ -6,7 +6,7 @@ Define **qué** es este servicio y **por qué** existe.
 
 ## 1. El problema
 
-`tinywasm/user` / `tinywasm/auth` / `tinywasm/rbac` son librerías genéricas
+`webtyp/user` / `webtyp/auth` / `webtyp/rbac` son librerías genéricas
 (separadas en repos hermanos el 2026-08-23). Resuelven "no reescribir la
 mecánica de login y permisos en cada app". No resuelven esto otro: **cada
 app sigue siendo su propia raíz de composición**, con su propia base de
@@ -42,7 +42,7 @@ CI usando el binario `cmd/migrate` contra la API HTTP de D1 (`NewD1Migrator`).
 
 ## 2. Qué NO es `iam`
 
-- **No es un fork de `tinywasm/auth`/`tinywasm/rbac`.** Las importa sin
+- **No es un fork de `webtyp/auth`/`webtyp/rbac`.** Las importa sin
   modificarlas — ver [no-usar-`internal/`](#) (regla del ecosistema: un
   módulo propio no duplica una dependencia, la usa o le contribuye aguas
   arriba).
@@ -56,10 +56,10 @@ Resueltas en conversación con el mantenedor antes de escribir código.
 
 *Identity and Access Management*: término estándar de la industria para un
 servicio que junta login + RBAC + multi-proyecto. Va bajo `veltylabs/`, no
-`tinywasm/`, porque no es un framework genérico reusable fuera de Velty
+`webtyp/`, porque no es un framework genérico reusable fuera de Velty
 (como sí lo son `auth`/`rbac`) sino una decisión de infraestructura propia
 de Velty — mismo patrón que `site_manager`/`site_content` (negocio) frente
-a `tinywasm/*` (framework).
+a `webtyp/*` (framework).
 
 ### 3.2 — SSO real entre subdominios
 
@@ -89,7 +89,7 @@ distinto nivel de acceso en cada proyecto sin bases separadas.
 
 **Estado: parcialmente resuelto.** La decisión de *producto* (roles
 aislados por proyecto) está tomada. La decisión de *esquema* — cómo se
-particiona físicamente `tinywasm/rbac` por proyecto sin modificar esa
+particiona físicamente `webtyp/rbac` por proyecto sin modificar esa
 librería (columna `project_id` compartida vs. una instancia lógica de
 `rbac.Service` por proyecto sobre particiones de datos separadas) — **no
 está tomada**. Es la Etapa 2. Ver §5.
@@ -136,12 +136,12 @@ son capas distintas.
 ## 5. Etapa 2 — `project_id` (CERRADA, 2026-08-24)
 
 Se eligió (a): columna `project_id` nativa en las 4 tablas de
-`tinywasm/rbac` (`Role`/`Permission`/`UserRole`/`RolePermission`), parte de
+`webtyp/rbac` (`Role`/`Permission`/`UserRole`/`RolePermission`), parte de
 la clave primaria — no una partición paralela dentro de `iam`. Ejecutada
 junto con la limpieza de la duplicación bidireccional que dejó el split
 `user`/`auth`/`rbac`: ver
 [[iam-bootstrap-and-rbac-split-cleanup]] (memoria) y
-`tinywasm/rbac` `v0.0.3`. `TestProjectsAreIsolated` en `tinywasm/rbac/tests`
+`webtyp/rbac` `v0.0.3`. `TestProjectsAreIsolated` en `webtyp/rbac/tests`
 es la prueba que valida el aislamiento entre proyectos.
 
 ## 6. Etapa 3 — API Bearer para consumidores remotos (EJECUTADA, 2026-08-24)
@@ -162,7 +162,7 @@ la recibiría también. Se separan:
 
 ### 6.2 — El payload de autorización usa claims JWT estándar, no campos caseros de RBAC
 
-`tinywasm/jwt`'s `Claims` declara explícitamente en su propio código:
+`webtyp/jwt`'s `Claims` declara explícitamente en su propio código:
 *"Closed on purpose: the registered claims this ecosystem actually uses.
 No `map[string]any` bag — that is how JWT libraries grow holes."* Agregarle
 campos con nombres de dominio propio (`ProjectID`, `Roles`) violaría esa
@@ -173,14 +173,14 @@ Etapa 1/2, un nivel más abajo.
 En vez de eso, `Claims` gana dos campos con **nombres registrados del
 propio estándar JWT/OAuth2**: `Aud` (*audience* — claim registrado en el
 RFC 7519, "a quién va dirigido el token") y `Scope []string` (qué permite
-— término que ya usa `tinywasm/git/github_auth.go` para OAuth, no un
+— término que ya usa `webtyp/git/github_auth.go` para OAuth, no un
 invento de esta sesión). `iam` los puebla con `project_id` y los códigos
-de rol respectivamente; `tinywasm/jwt` nunca ve esas palabras, solo ve
+de rol respectivamente; `webtyp/jwt` nunca ve esas palabras, solo ve
 "audience" y "scope" — el vocabulario que el estándar ya anticipó para
 exactamente este caso. Sin tipo nuevo, sin mecanismo de firma paralelo:
 `Sign`/`Verify`/`NewClaims` existentes siguen funcionando sin cambios para
 el caso de identidad pura; una `NewScopedClaims` nueva puebla también
-`Aud`/`Scope` (`tinywasm/jwt` `v0.1.16`).
+`Aud`/`Scope` (`webtyp/jwt` `v0.1.16`).
 
 **Se consideraron 3 opciones antes de esta** (registro para no repetir el
 análisis): (a) extender `Claims` con `ProjectID`/`Roles` directo — mismo
@@ -367,7 +367,7 @@ dependencias; ver la de `veltylabs/misitio`):
   `origin.go`), sin subcarpetas: los handlers de `/api/admin/*`, el gate
   `RequirePanelAdmin` y la guarda de origen `RequireSameOrigin`. Compila
   al Worker; no importa `routes/` ni un renderer.
-- **`modules/panel/`** — `//go:build wasm`: el chasis (`tinywasm/layout/platformd`)
+- **`modules/panel/`** — `//go:build wasm`: el chasis (`webtyp/layout/platformd`)
   y las vistas (proyectos, roles, usuarios, auditoría). `routes/` **nunca** lo
   importa — esa ausencia de import es la frontera que mantiene el panel fuera
   de `edge.wasm`.
@@ -386,7 +386,7 @@ dependencias; ver la de `veltylabs/misitio`):
   (§8.7). Server-side, con la cookie SSO de la propia sesión; **sin CORS**
   (mismo criterio que `routes.Register`, §6.4). El prefijo es `/api/admin/`
   —no `/admin/api/`— para caer bajo la convención worker-first del
-  ecosistema (`tinywasm/goflare` sirve `/api/*` desde el Worker sin depender
+  ecosistema (`webtyp/goflare` sirve `/api/*` desde el Worker sin depender
   de la precedencia con los assets estáticos).
 - `/api/*`, `/oauth/*`, `/logout` — sin cambios.
 
@@ -453,14 +453,14 @@ cabeceras**. Se configuran en Cloudflare (Transform Rules o `_headers`, ver
 
 ```mermaid
 flowchart TD
-    U[tinywasm/user] --> A[tinywasm/auth]
-    U --> R[tinywasm/rbac]
+    U[webtyp/user] --> A[webtyp/auth]
+    U --> R[webtyp/rbac]
     A --> I[veltylabs/iam]
     R --> I
     I -->|POST /api/token, Etapa 3| C[apps consumidoras]
 ```
 
-`iam` nunca modifica `tinywasm/auth` ni `tinywasm/rbac` — las usa como
+`iam` nunca modifica `webtyp/auth` ni `webtyp/rbac` — las usa como
 cualquier otro consumidor del ecosistema. Si a `iam` le falta algo de esas
 librerías, la función correcta se añade aguas arriba (al paquete real), no
 se copia localmente.

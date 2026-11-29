@@ -17,7 +17,7 @@ const SSOCookieName = "iam_session"
 // ErrNoSSOSession means either no SSO cookie was forwarded, or iam
 // rejected it (expired/forged) — both collapse to "treat this caller as
 // anonymous", never as an error worth alarming on: an expired or absent
-// session is routine, not an attack (same principle as tinywasm/jwt's
+// session is routine, not an attack (same principle as webtyp/jwt's
 // Outcome — see its docs).
 var ErrNoSSOSession = fmt.Err("sso", "session-required")
 

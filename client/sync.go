@@ -5,7 +5,7 @@ import "webtyp.com/fetch"
 // doSync blocks until req's async Send callback fires, and returns its
 // result directly — router.HandlerFunc has no "respond later" mechanism in
 // this ecosystem, so a server-to-server call made from inside a handler
-// must resolve before the handler returns. tinywasm/fetch is callback-only
+// must resolve before the handler returns. webtyp/fetch is callback-only
 // (it also runs inside a WASM/edge binary, where blocking I/O does not
 // exist); this is the minimal adapter, not a reimplementation of fetch.
 func doSync(req *fetch.Request) (*fetch.Response, error) {

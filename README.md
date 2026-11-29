@@ -3,10 +3,10 @@
 
 Servicio central de identidad, sesión SSO y RBAC para todos los proyectos de
 Velty. Reemplaza el patrón actual — cada app monta su propio
-`tinywasm/auth` + `tinywasm/rbac` contra su propia base — por un servicio
+`webtyp/auth` + `webtyp/rbac` contra su propia base — por un servicio
 único que las apps consumidoras llaman por HTTP.
 
-Motor: usa `tinywasm/user` + `tinywasm/auth` + `tinywasm/rbac` sin
+Motor: usa `webtyp/user` + `webtyp/auth` + `webtyp/rbac` sin
 modificarlas (son librerías genéricas ya publicadas, compartidas con
 cualquier otro consumidor del ecosistema). `iam` es la nueva raíz de
 composición que hoy vive duplicada — y desincronizada — en cada app: ver
@@ -14,8 +14,8 @@ composición que hoy vive duplicada — y desincronizada — en cada app: ver
 
 ```mermaid
 flowchart TD
-    U[tinywasm/user] --> A[tinywasm/auth]
-    U --> R[tinywasm/rbac]
+    U[webtyp/user] --> A[webtyp/auth]
+    U --> R[webtyp/rbac]
     A --> I[veltylabs/iam]
     R --> I
     I -->|POST /api/token| M[misitio]

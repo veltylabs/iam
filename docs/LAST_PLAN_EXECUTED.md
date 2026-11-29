@@ -466,7 +466,7 @@ build them (`asym.GenerateKeyPair`, authenticatorData + clientDataJSON +
 
 `.github/workflows/deploy.yml` (the `d1-name: velty-iam-db` input is already there):
 
-- `uses: tinywasm/goflare@v1` → `uses: webtyp/goflare@v1`.
+- `uses: webtyp/goflare@v1` → `uses: webtyp/goflare@v1`.
 - Delete the job-level env line `D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}`: goflare resolves
   the database by name and exports `D1_DATABASE_ID` to `pre-deploy` itself, so `cmd/migrate` does
   not change.

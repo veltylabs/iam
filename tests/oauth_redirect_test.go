@@ -10,7 +10,7 @@ import (
 
 // forwardOAuthCookies pasa al callback las cookies que /oauth/google emitió:
 // oauth_redirect (el destino validado) y oauth_nonce (el state+nonce que el
-// callback exige desde tinywasm/auth v0.0.23).
+// callback exige desde webtyp/auth v0.0.23).
 func forwardOAuthCookies(t *testing.T, from, to *mock.Context) {
 	t.Helper()
 	for _, name := range []string{"oauth_redirect", "oauth_nonce"} {

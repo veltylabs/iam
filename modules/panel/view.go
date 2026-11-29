@@ -8,11 +8,11 @@ import (
 )
 
 // Cada vista es un componente propio: Render() arma el marcado (contenedores
-// vacíos identificados por los ID* de constants.go) y OnMount() —que tinywasm/dom
+// vacíos identificados por los ID* de constants.go) y OnMount() —que webtyp/dom
 // invoca DESPUÉS de inyectar el HTML en el DOM— dispara el cableado (fetch +
 // forms). El cableado NO puede correr en Render(): los nodos todavía no existen.
 //
-// No se usa rightpanel.RightPanel aquí: su wrapper toma su id de Module.ModelName(),
+// No se usa twocolumns.TwoColumns aquí: su wrapper toma su id de Module.ModelName(),
 // que colisiona con el <section id="{moduleID}"> que platformd ya pone alrededor
 // de la vista (dom entra en pánico por id duplicado).
 
