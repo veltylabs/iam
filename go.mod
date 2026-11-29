@@ -77,7 +77,7 @@ require (
 	webtyp.com/font v0.0.6 // indirect
 	webtyp.com/ghaction v0.1.2 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
-	webtyp.com/goesm v0.1.0 // indirect
+	webtyp.com/goesm v0.1.1 // indirect
 	webtyp.com/icons v0.0.43 // indirect
 	webtyp.com/image v0.1.26 // indirect
 	webtyp.com/input v0.2.7 // indirect
