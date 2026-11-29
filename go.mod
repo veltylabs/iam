@@ -3,7 +3,7 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.73
+	webtyp.com/access v0.0.77
 	webtyp.com/auth v0.0.129
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.90
@@ -28,7 +28,7 @@ require (
 	webtyp.com/layout v0.3.139
 	webtyp.com/model v0.2.27
 	webtyp.com/orm v0.12.42
-	webtyp.com/rbac v0.0.50
+	webtyp.com/rbac v0.0.52
 	webtyp.com/router v0.5.10
 	webtyp.com/securityevent v0.0.2
 	webtyp.com/server v0.2.141
@@ -64,7 +64,7 @@ require (
 	webtyp.com/await v0.1.2 // indirect
 	webtyp.com/backoff v0.2.0 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
-	webtyp.com/color v0.1.5 // indirect
+	webtyp.com/color v0.1.6 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
@@ -80,13 +80,14 @@ require (
 	webtyp.com/goesm v0.1.0 // indirect
 	webtyp.com/icons v0.0.43 // indirect
 	webtyp.com/image v0.1.26 // indirect
-	webtyp.com/input v0.2.6 // indirect
+	webtyp.com/input v0.2.7 // indirect
 	webtyp.com/js v0.1.8 // indirect
 	webtyp.com/jsvalue v0.1.23 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
+	webtyp.com/palette v0.0.6 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/sitec v0.2.108 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
