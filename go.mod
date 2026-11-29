@@ -1,6 +1,6 @@
 module github.com/veltylabs/iam
 
-go 1.26.8
+go 1.27.4
 
 require (
 	webtyp.com/access v0.0.73
@@ -50,14 +50,13 @@ require (
 	github.com/go-jose/go-jose/v4 v4.1.4 // indirect
 	github.com/miekg/dns v1.1.72 // indirect
 	github.com/smallstep/truststore v0.13.0 // indirect
-	github.com/tdewolff/minify/v2 v2.24.19 // indirect
-	github.com/tdewolff/parse/v2 v2.8.16 // indirect
+	github.com/tdewolff/parse/v2 v2.25.0 // indirect
 	golang.org/x/crypto v0.58.0 // indirect
 	golang.org/x/image v0.47.0 // indirect
 	golang.org/x/mod v0.41.0 // indirect
 	golang.org/x/net v0.61.0 // indirect
 	golang.org/x/sync v0.24.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.43.0 // indirect
 	golang.org/x/tools v0.51.0 // indirect
 	howett.net/plist v1.0.1 // indirect
@@ -78,16 +77,18 @@ require (
 	webtyp.com/font v0.0.6 // indirect
 	webtyp.com/ghaction v0.1.2 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
+	webtyp.com/goesm v0.1.0 // indirect
 	webtyp.com/icons v0.0.43 // indirect
 	webtyp.com/image v0.1.26 // indirect
 	webtyp.com/input v0.2.6 // indirect
 	webtyp.com/js v0.1.8 // indirect
 	webtyp.com/jsvalue v0.1.23 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
+	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/sitec v0.2.107 // indirect
+	webtyp.com/sitec v0.2.108 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/view v0.6.95 // indirect
 )
