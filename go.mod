@@ -8,7 +8,7 @@ require (
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.90
 	webtyp.com/components v0.8.80
-	webtyp.com/crud v0.0.19
+	webtyp.com/crud v0.0.20
 	webtyp.com/crypto v0.0.32
 	webtyp.com/css v0.4.33
 	webtyp.com/ddl v0.0.59
