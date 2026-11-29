@@ -9,7 +9,7 @@ require (
 	webtyp.com/cloudflare v0.0.90
 	webtyp.com/components v0.8.80
 	webtyp.com/crud v0.0.20
-	webtyp.com/crypto v0.0.32
+	webtyp.com/crypto v0.0.33
 	webtyp.com/css v0.4.33
 	webtyp.com/ddl v0.0.59
 	webtyp.com/deploy v0.2.120
