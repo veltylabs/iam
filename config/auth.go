@@ -1,8 +1,6 @@
 package config
 
 import (
-	"unsafe"
-
 	"webtyp.com/auth"
 	"webtyp.com/auth/authority"
 	"webtyp.com/auth/oauth2"
@@ -10,9 +8,9 @@ import (
 	"webtyp.com/auth/passkey"
 	"webtyp.com/auth/session/cookie"
 	"webtyp.com/env"
-	"webtyp.com/jwt"
 	"webtyp.com/events/inprocess"
 	"webtyp.com/fmt"
+	"webtyp.com/jwt"
 	"webtyp.com/model"
 	"webtyp.com/orm"
 	"webtyp.com/rbac"
@@ -79,13 +77,7 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 		return nil, nil, err
 	}
 
-	type googleProv struct {
-		ClientID string
-		Secret   string
-		Redirect string
-	}
-	gp := googleProv{ClientID: clientID, Secret: sec, Redirect: redirectURL}
-	g := (*google.GoogleProvider)(unsafe.Pointer(&gp))
+	g := &google.GoogleProvider{ClientID: clientID, ClientSecret: sec, RedirectURL: redirectURL}
 	authMod.Enable(oauth2.New(authMod, authMod, authMod, report, []auth.OAuthProvider{g},
 		oauth2.WithRedirectValidator(isVeltyDomain),
 		oauth2.WithSignUp(), // iam is the sign-up door of Velty: a first Google sign-in creates the account
