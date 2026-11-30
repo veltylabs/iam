@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.77
-	webtyp.com/auth v0.0.131
+	webtyp.com/auth v0.0.137
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.90
 	webtyp.com/components v0.8.81
