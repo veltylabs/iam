@@ -48,7 +48,7 @@ autorización, las ensambla. Su contenido legítimo:
 - `cmd/keygen/` (`//go:build !wasm`) — generador de llaves P-256 para consumidores.
 - `web/client.go` (`//go:build wasm`) — punto de entrada del panel (solo `main`).
 - `web/server.go` (`//go:build !wasm`) — delega en `config.RunServer()`.
-- `edge/main.go` (`//go:build wasm`) — punto de entrada del Worker.
+- `web/edge/main.go` (`//go:build wasm`) — punto de entrada del Worker.
 - `docs/`, `tests/`.
 
 Reglas de acceso en rutas:
@@ -99,14 +99,14 @@ Restricción #4 — misma tabla, mismo alcance):
 | **JSON sin reflexión** | `webtyp/json`, nunca `encoding/json`. |
 | **Sin `reflect`** | En ninguna forma, ni transitiva. |
 
-**Alcance:** aplica a lo que compila TinyGo **para el Worker** (`edge/main.go`
+**Alcance:** aplica a lo que compila TinyGo **para el Worker** (`web/edge/main.go`
 y lo que importa transitivamente — hoy eso incluye todo `config/`, porque
-`web/server.go` y `edge/main.go` comparten esa capa). `tests/` compila con
+`web/server.go` y `web/edge/main.go` comparten esa capa). `tests/` compila con
 Go estándar y no está sujeto a esto — no le "arregles" los imports.
 
 ## Restricción #4 — tamaño del binario, sin test automatizado
 
-Dos WASM, como en `misitio`: `edge.wasm` (`edge/main.go`, límite duro de
+Dos WASM, como en `misitio`: `edge.wasm` (`web/edge/main.go`, límite duro de
 Cloudflare, **< 1 MB**) y `client.wasm` (`web/client.go`, panel, sin límite
 de plataforma). **Decisión explícita del mantenedor: el tamaño se revisa a
 mano, no con un test automatizado** — un test de presupuesto ralentiza el

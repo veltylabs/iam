@@ -28,3 +28,6 @@ go.work
 web/public/*
 web/server
 /web/public/
+
+# goflare build output of the Worker (web/edge/main.go stays)
+/web/edge/*.js

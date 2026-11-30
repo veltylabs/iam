@@ -46,11 +46,11 @@ func TestRoutesDoesNotImportPanel(t *testing.T) {
 }
 
 func TestEdgeDoesNotImportUIKit(t *testing.T) {
-	cmd := exec.Command("go", "list", "-deps", "../edge")
+	cmd := exec.Command("go", "list", "-deps", "../web/edge")
 	cmd.Env = append(os.Environ(), "GOOS=js", "GOARCH=wasm")
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		t.Fatalf("go list ./edge/ failed: %v\nOutput: %s", err, string(out))
+		t.Fatalf("go list ./web/edge/ failed: %v\nOutput: %s", err, string(out))
 	}
 	sOut := string(out)
 	forbidden := []string{
@@ -63,7 +63,7 @@ func TestEdgeDoesNotImportUIKit(t *testing.T) {
 	}
 	for _, f := range forbidden {
 		if strings.Contains(sOut, f) {
-			t.Fatalf("edge/ transitively imports forbidden package: %s", f)
+			t.Fatalf("web/edge/ transitively imports forbidden package: %s", f)
 		}
 	}
 }

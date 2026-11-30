@@ -64,7 +64,7 @@ identidades mock y base en memoria.
 ```bash
 go run ./web            # http://localhost:8080 (o -server_port XXXX)
 go test ./tests/...     # suite completa
-GOOS=js GOARCH=wasm go build ./edge/ ./web/   # compuerta TinyGo
+GOOS=js GOARCH=wasm go build ./web/edge/ ./web/   # compuerta TinyGo
 ```
 
 Abrí http://localhost:8080 y entrá con la identidad local
