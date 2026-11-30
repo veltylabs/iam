@@ -63,9 +63,8 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 		return nil, nil, err
 	}
 	authMod, err := authority.New(db, auth.Config{
-		IDs:        ids,
-		TrustProxy: true,
-		Events:     broker,
+		IDs:    ids,
+		Events: broker,
 	})
 	if err != nil {
 		return nil, nil, err
@@ -89,10 +88,9 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 	))
 
 	sso, err := cookie.New(authMod, cookie.Options{
-		Name:       CookieSession,
-		Domain:     SSOCookieDomain,
-		Policy:     auth.SessionPolicy{Absolute: SSOSessionAbsolute, Idle: SSOSessionIdle, Assurance: model.AssuranceSingleFactor},
-		TrustProxy: true,
+		Name:   CookieSession,
+		Domain: SSOCookieDomain,
+		Policy: auth.SessionPolicy{Absolute: SSOSessionAbsolute, Idle: SSOSessionIdle, Assurance: model.AssuranceSingleFactor},
 	})
 	if err != nil {
 		return nil, nil, err
@@ -100,9 +98,8 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 	authMod.SetStrategy(sso)
 
 	stepUp, err := cookie.New(authMod, cookie.Options{
-		Name:       CookieAdmin,
-		Policy:     auth.SessionPolicy{Absolute: AdminSessionAbsolute, Idle: AdminSessionIdle, Assurance: model.AssuranceMultiFactor},
-		TrustProxy: true,
+		Name:   CookieAdmin,
+		Policy: auth.SessionPolicy{Absolute: AdminSessionAbsolute, Idle: AdminSessionIdle, Assurance: model.AssuranceMultiFactor},
 	})
 	if err != nil {
 		return nil, nil, err
@@ -122,9 +119,9 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 }
 
 const (
-	httpsPrefix = "https://"
+	httpsPrefix     = "https://"
 	hostTerminators = "/?#\\"
-	userInfoSep = '@'
+	userInfoSep     = '@'
 )
 
 // isVeltyDomain reports whether url's host is velty.cl or a subdomain of it.

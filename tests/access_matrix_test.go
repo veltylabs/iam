@@ -505,7 +505,10 @@ func TestConsumerClientEndToEnd(t *testing.T) {
 // CSRF defense in depth: step-up admin POST with Sec-Fetch-Site: same-site and a sibling Origin -> 403
 func TestCSRFDefenseInDepth(t *testing.T) {
 	b, r := setupAccessMatrix(t)
-	adminU, _ := b.Auth.CreateUser("admin@example.com", "Admin", "")
+	adminU, err := b.Auth.UserByEmail("admin@example.com") // EnsurePolicy already created the administrator
+	if err != nil {
+		t.Fatal(err)
+	}
 	c := issueStepUp(t, b, adminU.Id)
 
 	ctx := &mock.Context{InMethod: "POST", InPath: config.PathAdminProjects}

@@ -3,18 +3,19 @@
 package panel
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/dom"
+	"webtyp.com/layout"
 	"webtyp.com/layout/apiexplorer"
 	"webtyp.com/layout/platformd"
-	"github.com/veltylabs/iam/config"
 )
 
 type adminIdentity struct {
 	name string
 }
 
-func (a adminIdentity) UserName() string     { return a.name }
-func (a adminIdentity) UserAvatar() string   { return "" }
+func (a adminIdentity) UserName() string    { return a.name }
+func (a adminIdentity) UserAvatar() string  { return "" }
 func (a adminIdentity) UserRoles() []string { return nil }
 
 func Boot(me config.AdminMeResponse) {
@@ -29,10 +30,10 @@ func Boot(me config.AdminMeResponse) {
 		panic(err)
 	}
 	p.Modules = []platformd.UIModule{
-		platformd.NewUIModule(ModuleProjects, "Proyectos", IconProjects, projectsView()),
-		platformd.NewUIModule(ModuleRoles, "Roles", IconRoles, rolesView()),
-		platformd.NewUIModule(ModuleUsers, "Usuarios", IconUsers, usersView()),
-		platformd.NewUIModule(ModuleAudit, "Auditoría", IconAudit, auditView()),
+		platformd.NewUIModule(ModuleProjects, "Proyectos", IconProjects, layout.Cards{PrimaryCard: projectsView()}),
+		platformd.NewUIModule(ModuleRoles, "Roles", IconRoles, layout.Cards{PrimaryCard: rolesView()}),
+		platformd.NewUIModule(ModuleUsers, "Usuarios", IconUsers, layout.Cards{PrimaryCard: usersView()}),
+		platformd.NewUIModule(ModuleAudit, "Auditoría", IconAudit, layout.Cards{PrimaryCard: auditView()}),
 		explorer,
 	}
 	_ = dom.Append("body", p)
