@@ -10,6 +10,7 @@ import (
 	"webtyp.com/auth/passkey"
 	"webtyp.com/auth/session/cookie"
 	"webtyp.com/env"
+	"webtyp.com/jwt"
 	"webtyp.com/events/inprocess"
 	"webtyp.com/fmt"
 	"webtyp.com/model"
@@ -55,6 +56,9 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 	jwtSecret := env.Get(EnvJWTSecret)
 	if jwtSecret == "" {
 		return nil, nil, fmt.Errf("auth: missing required environment variable %s", EnvJWTSecret)
+	}
+	if len(jwtSecret) < jwt.MinSecretBytes {
+		return nil, nil, fmt.Errf("auth: %s must be at least %d bytes (a short secret is guessable from one token)", EnvJWTSecret, jwt.MinSecretBytes)
 	}
 
 	broker := &inprocess.Broker{}
