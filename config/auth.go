@@ -85,6 +85,7 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 	g := (*google.GoogleProvider)(unsafe.Pointer(&gp))
 	authMod.Enable(oauth2.New(authMod, authMod, authMod, report, []auth.OAuthProvider{g},
 		oauth2.WithRedirectValidator(isVeltyDomain),
+		oauth2.WithSignUp(), // iam is the sign-up door of Velty: a first Google sign-in creates the account
 	))
 
 	sso, err := cookie.New(authMod, cookie.Options{

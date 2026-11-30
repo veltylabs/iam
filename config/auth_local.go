@@ -54,6 +54,7 @@ func NewLocalAuthWithScenarios(db *orm.DB, ids model.IDGenerator, scenarios []lo
 	authMod.Enable(oauth2.New(authMod, authMod, authMod, report,
 		[]auth.OAuthProvider{&googlemock.MockProvider{User: auth.OAuthUserInfo{ID: "local-admin", Email: "admin@iam.local", Name: "Admin Local"}}},
 		oauth2.WithRedirectValidator(isVeltyDomain),
+		oauth2.WithSignUp(), // iam is the sign-up door of Velty: a first Google sign-in creates the account
 	))
 	loc := local.New(scenarios, authMod, authMod, local.WithAfterLogin("/"))
 	authMod.Enable(loc)
