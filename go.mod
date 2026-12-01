@@ -23,7 +23,7 @@ require (
 	webtyp.com/goflare v0.5.96
 	webtyp.com/html v0.0.34
 	webtyp.com/json v0.5.40
-	webtyp.com/jwt v0.1.47
+	webtyp.com/jwt v0.1.48
 	webtyp.com/lang v0.1.22
 	webtyp.com/layout v0.3.144
 	webtyp.com/model v0.2.27
