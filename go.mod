@@ -20,7 +20,7 @@ require (
 	webtyp.com/fmt v1.0.4
 	webtyp.com/form v0.4.73
 	webtyp.com/github v0.0.3
-	webtyp.com/goflare v0.5.92
+	webtyp.com/goflare v0.5.96
 	webtyp.com/html v0.0.34
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.47
@@ -47,7 +47,7 @@ require (
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
 	github.com/disintegration/imaging v1.6.2 // indirect
 	github.com/go-acme/lego/v4 v4.35.2 // indirect
-	github.com/go-jose/go-jose/v4 v4.1.4 // indirect
+	github.com/go-jose/go-jose/v4 v4.1.9 // indirect
 	github.com/miekg/dns v1.1.72 // indirect
 	github.com/smallstep/truststore v0.13.0 // indirect
 	github.com/tdewolff/parse/v2 v2.25.0 // indirect
