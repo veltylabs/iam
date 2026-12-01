@@ -10,7 +10,7 @@ require (
 	webtyp.com/components v0.8.81
 	webtyp.com/crud v0.0.22
 	webtyp.com/crypto v0.0.33
-	webtyp.com/css v0.4.33
+	webtyp.com/css v0.4.35
 	webtyp.com/ddl v0.0.59
 	webtyp.com/deploy v0.2.120
 	webtyp.com/dom v0.13.34
@@ -25,7 +25,7 @@ require (
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.47
 	webtyp.com/lang v0.1.22
-	webtyp.com/layout v0.3.141
+	webtyp.com/layout v0.3.144
 	webtyp.com/model v0.2.27
 	webtyp.com/orm v0.12.45
 	webtyp.com/rbac v0.0.52
@@ -39,7 +39,7 @@ require (
 	webtyp.com/unixid v0.3.4
 	webtyp.com/user v0.3.29
 	webtyp.com/webauthn v0.1.26
-	webtyp.com/widget v0.6.54
+	webtyp.com/widget v0.6.56
 )
 
 require (
@@ -78,7 +78,7 @@ require (
 	webtyp.com/ghaction v0.1.2 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
-	webtyp.com/icons v0.0.43 // indirect
+	webtyp.com/icons v0.0.46 // indirect
 	webtyp.com/image v0.1.26 // indirect
 	webtyp.com/input v0.2.7 // indirect
 	webtyp.com/js v0.1.8 // indirect
@@ -92,5 +92,5 @@ require (
 	webtyp.com/sitec v0.2.112 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.14 // indirect
-	webtyp.com/view v0.6.97 // indirect
+	webtyp.com/view v0.6.99 // indirect
 )
