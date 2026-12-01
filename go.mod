@@ -20,7 +20,7 @@ require (
 	webtyp.com/fmt v1.0.4
 	webtyp.com/form v0.4.73
 	webtyp.com/github v0.0.3
-	webtyp.com/goflare v0.5.83
+	webtyp.com/goflare v0.5.92
 	webtyp.com/html v0.0.34
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.47
@@ -51,14 +51,14 @@ require (
 	github.com/miekg/dns v1.1.72 // indirect
 	github.com/smallstep/truststore v0.13.0 // indirect
 	github.com/tdewolff/parse/v2 v2.25.0 // indirect
-	golang.org/x/crypto v0.58.0 // indirect
+	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/image v0.47.0 // indirect
-	golang.org/x/mod v0.41.0 // indirect
-	golang.org/x/net v0.61.0 // indirect
-	golang.org/x/sync v0.24.0 // indirect
+	golang.org/x/mod v0.43.0 // indirect
+	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/text v0.43.0 // indirect
-	golang.org/x/tools v0.51.0 // indirect
+	golang.org/x/text v0.44.0 // indirect
+	golang.org/x/tools v0.52.0 // indirect
 	howett.net/plist v1.0.1 // indirect
 	webtyp.com/artifacts v0.1.19 // indirect
 	webtyp.com/await v0.1.2 // indirect
@@ -91,5 +91,6 @@ require (
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/sitec v0.2.112 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
+	webtyp.com/update v0.0.13 // indirect
 	webtyp.com/view v0.6.97 // indirect
 )
