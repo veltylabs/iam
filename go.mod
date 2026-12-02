@@ -7,17 +7,17 @@ require (
 	webtyp.com/auth v0.0.140
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.97
-	webtyp.com/components v0.8.81
+	webtyp.com/components v0.8.83
 	webtyp.com/crud v0.0.22
 	webtyp.com/crypto v0.0.33
-	webtyp.com/css v0.4.35
+	webtyp.com/css v0.4.36
 	webtyp.com/ddl v0.0.59
 	webtyp.com/deploy v0.2.120
 	webtyp.com/dom v0.13.34
 	webtyp.com/env v0.1.5
 	webtyp.com/events v0.1.15
 	webtyp.com/fetch v0.1.33
-	webtyp.com/fmt v1.0.4
+	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.73
 	webtyp.com/github v0.0.3
 	webtyp.com/goflare v0.5.97
