@@ -7,7 +7,7 @@ require (
 	webtyp.com/auth v0.0.140
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.97
-	webtyp.com/components v0.8.84
+	webtyp.com/components v0.8.85
 	webtyp.com/crud v0.0.22
 	webtyp.com/crypto v0.0.33
 	webtyp.com/css v0.4.37
@@ -26,10 +26,10 @@ require (
 	webtyp.com/jwt v0.1.48
 	webtyp.com/lang v0.1.24
 	webtyp.com/layout v0.3.147
-	webtyp.com/model v0.2.27
-	webtyp.com/orm v0.12.45
+	webtyp.com/model v0.2.29
+	webtyp.com/orm v0.12.46
 	webtyp.com/rbac v0.0.58
-	webtyp.com/router v0.5.13
+	webtyp.com/router v0.5.14
 	webtyp.com/securityevent v0.0.2
 	webtyp.com/server v0.2.148
 	webtyp.com/sqlt v0.0.26
@@ -88,6 +88,7 @@ require (
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/palette v0.0.6 // indirect
+	webtyp.com/preferences v0.0.2 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/sitec v0.2.117 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
