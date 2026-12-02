@@ -10,7 +10,7 @@ require (
 	webtyp.com/components v0.8.84
 	webtyp.com/crud v0.0.22
 	webtyp.com/crypto v0.0.33
-	webtyp.com/css v0.4.36
+	webtyp.com/css v0.4.37
 	webtyp.com/ddl v0.0.59
 	webtyp.com/deploy v0.2.120
 	webtyp.com/dom v0.13.34
