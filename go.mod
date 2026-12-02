@@ -25,7 +25,7 @@ require (
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.48
 	webtyp.com/lang v0.1.24
-	webtyp.com/layout v0.3.147
+	webtyp.com/layout v0.3.149
 	webtyp.com/model v0.2.29
 	webtyp.com/orm v0.12.46
 	webtyp.com/rbac v0.0.58
@@ -93,5 +93,5 @@ require (
 	webtyp.com/sitec v0.2.117 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.14 // indirect
-	webtyp.com/view v0.6.99 // indirect
+	webtyp.com/view v0.6.101 // indirect
 )
