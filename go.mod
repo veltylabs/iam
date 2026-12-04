@@ -29,7 +29,7 @@ require (
 	webtyp.com/model v0.2.29
 	webtyp.com/orm v0.12.46
 	webtyp.com/rbac v0.0.58
-	webtyp.com/router v0.5.14
+	webtyp.com/router v0.5.15
 	webtyp.com/securityevent v0.0.2
 	webtyp.com/server v0.2.148
 	webtyp.com/sqlt v0.0.26
@@ -81,7 +81,7 @@ require (
 	webtyp.com/icons v0.0.46 // indirect
 	webtyp.com/image v0.1.26 // indirect
 	webtyp.com/input v0.2.7 // indirect
-	webtyp.com/js v0.1.8 // indirect
+	webtyp.com/js v0.1.10 // indirect
 	webtyp.com/jsvalue v0.1.23 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
@@ -90,7 +90,7 @@ require (
 	webtyp.com/palette v0.0.6 // indirect
 	webtyp.com/preferences v0.0.2 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/sitec v0.2.117 // indirect
+	webtyp.com/sitec v0.2.119 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.14 // indirect
 	webtyp.com/view v0.6.101 // indirect
