@@ -16,7 +16,7 @@ require (
 	webtyp.com/dom v0.13.34
 	webtyp.com/env v0.1.5
 	webtyp.com/events v0.1.15
-	webtyp.com/fetch v0.1.33
+	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.73
 	webtyp.com/github v0.0.3
