@@ -95,5 +95,5 @@ require (
 	webtyp.com/sitec v0.2.120 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.14 // indirect
-	webtyp.com/view v0.6.101 // indirect
+	webtyp.com/view v0.6.106 // indirect
 )
