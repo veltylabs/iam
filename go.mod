@@ -8,7 +8,7 @@ require (
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.97
 	webtyp.com/components v0.8.86
-	webtyp.com/crud v0.0.22
+	webtyp.com/crud v0.0.23
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.38
 	webtyp.com/ddl v0.0.59
@@ -75,14 +75,14 @@ require (
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
-	webtyp.com/filetype v0.1.1 // indirect
+	webtyp.com/filetype v0.1.3 // indirect
 	webtyp.com/font v0.0.6 // indirect
 	webtyp.com/ghaction v0.1.2 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.47 // indirect
 	webtyp.com/image v0.1.27 // indirect
-	webtyp.com/input v0.2.7 // indirect
+	webtyp.com/input v0.2.9 // indirect
 	webtyp.com/js v0.1.11 // indirect
 	webtyp.com/jsvalue v0.1.23 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
