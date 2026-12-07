@@ -7,7 +7,7 @@ require (
 	webtyp.com/auth v0.0.184
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.102
-	webtyp.com/components v0.8.86
+	webtyp.com/components v0.8.87
 	webtyp.com/crud v0.0.28
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.38
