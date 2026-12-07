@@ -8,12 +8,13 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/veltylabs/iam/client"
 	"webtyp.com/crypto/asym"
 	tinyjwt "webtyp.com/jwt"
 	"webtyp.com/router"
-	"webtyp.com/router/mock"
+	"webtyp.com/router/backend"
+	"webtyp.com/router/backend/mock"
 	"webtyp.com/time"
-	"github.com/veltylabs/iam/client"
 )
 
 func testKeys(t *testing.T) ([]byte, []byte) {
@@ -82,7 +83,7 @@ func TestAuthnAnonymousWhenIAMRejects(t *testing.T) {
 	}
 	handler := consumer.Authn()(next)
 	ctx := &mock.Context{}
-	ctx.SetCookie(router.Cookie{Name: client.SSOCookieName, Value: "bad-cookie"})
+	ctx.SetCookie(backend.Cookie{Name: client.SSOCookieName, Value: "bad-cookie"})
 	handler(ctx)
 	if !called {
 		t.Error("next handler not called when IAM rejects")
@@ -163,7 +164,7 @@ func TestScopeDeniesWhenExpired(t *testing.T) {
 		t.Fatal(err)
 	}
 	ctx := &mock.Context{}
-	ctx.SetCookie(router.Cookie{Name: client.SSOCookieName, Value: "cookie-val"})
+	ctx.SetCookie(backend.Cookie{Name: client.SSOCookieName, Value: "cookie-val"})
 	handler := consumer.Authn()(func(ctx router.Context) {})
 	handler(ctx)
 
@@ -212,7 +213,7 @@ func TestScopeOverwritesSameUser(t *testing.T) {
 
 	for i := 0; i < 2; i++ {
 		ctx := &mock.Context{}
-		ctx.SetCookie(router.Cookie{Name: client.SSOCookieName, Value: "cookie-val"})
+		ctx.SetCookie(backend.Cookie{Name: client.SSOCookieName, Value: "cookie-val"})
 		handler := consumer.Authn()(func(ctx router.Context) {})
 		handler(ctx)
 	}

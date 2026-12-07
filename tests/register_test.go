@@ -5,7 +5,7 @@ package tests
 import (
 	"testing"
 
-	"webtyp.com/router/mock"
+	"webtyp.com/router/backend/mock"
 	"github.com/veltylabs/iam/config"
 )
 

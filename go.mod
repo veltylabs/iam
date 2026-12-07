@@ -4,11 +4,11 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.81
-	webtyp.com/auth v0.0.140
+	webtyp.com/auth v0.0.181
 	webtyp.com/base64 v0.0.6
-	webtyp.com/cloudflare v0.0.97
+	webtyp.com/cloudflare v0.0.102
 	webtyp.com/components v0.8.86
-	webtyp.com/crud v0.0.27
+	webtyp.com/crud v0.0.28
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.38
 	webtyp.com/ddl v0.0.62
@@ -29,9 +29,9 @@ require (
 	webtyp.com/model v0.2.30
 	webtyp.com/orm v0.12.46
 	webtyp.com/rbac v0.0.58
-	webtyp.com/router v0.5.16
+	webtyp.com/router v0.5.17
 	webtyp.com/securityevent v0.0.2
-	webtyp.com/server v0.2.148
+	webtyp.com/server v0.2.150
 	webtyp.com/sqlt v0.0.26
 	webtyp.com/storage v0.2.9
 	webtyp.com/svg v0.3.45

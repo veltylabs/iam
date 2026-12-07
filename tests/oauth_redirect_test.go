@@ -5,7 +5,7 @@ package tests
 import (
 	"testing"
 
-	"webtyp.com/router/mock"
+	"webtyp.com/router/backend/mock"
 )
 
 // forwardOAuthCookies pasa al callback las cookies que /oauth/google emitió:

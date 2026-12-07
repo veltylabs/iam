@@ -7,7 +7,7 @@ import (
 
 	"webtyp.com/json"
 	tinyjwt "webtyp.com/jwt"
-	"webtyp.com/router/mock"
+	"webtyp.com/router/backend/mock"
 	"github.com/veltylabs/iam/config"
 )
 

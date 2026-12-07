@@ -8,16 +8,17 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/veltylabs/iam/client"
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/base64"
 	"webtyp.com/crypto/asym"
 	"webtyp.com/json"
 	tinyjwt "webtyp.com/jwt"
 	"webtyp.com/model"
 	"webtyp.com/router"
-	"webtyp.com/router/mock"
-	"webtyp.com/router/routertest"
-	"github.com/veltylabs/iam/client"
-	"github.com/veltylabs/iam/config"
+	"webtyp.com/router/backend"
+	"webtyp.com/router/backend/mock"
+	"webtyp.com/router/backend/routertest"
 )
 
 var adminRoutes = []struct {
@@ -452,7 +453,7 @@ func TestConsumerClientEndToEnd(t *testing.T) {
 			}
 		}
 		for _, c := range req.Cookies() {
-			ctx.SetCookie(router.Cookie{Name: c.Name, Value: c.Value})
+			ctx.SetCookie(backend.Cookie{Name: c.Name, Value: c.Value})
 		}
 		r.Invoke(req.Method, req.URL.Path, ctx)
 
@@ -494,7 +495,7 @@ func TestConsumerClientEndToEnd(t *testing.T) {
 		authnUserID = ctx.UserID()
 	}
 	mCtx := &mock.Context{}
-	mCtx.SetCookie(router.Cookie{Name: client.SSOCookieName, Value: ssoC.Value})
+	mCtx.SetCookie(backend.Cookie{Name: client.SSOCookieName, Value: ssoC.Value})
 	c.Authn()(next)(mCtx)
 
 	if authnUserID != u.Id {

@@ -9,6 +9,7 @@ import (
 	tinyjwt "webtyp.com/jwt"
 	"webtyp.com/model"
 	"webtyp.com/router"
+	"webtyp.com/router/backend"
 	"webtyp.com/time"
 )
 
@@ -106,7 +107,12 @@ func (c *Consumer) post(path string, body []byte) (*fetch.Response, error) {
 func (c *Consumer) Authn() router.Middleware {
 	return func(next router.HandlerFunc) router.HandlerFunc {
 		return func(ctx router.Context) {
-			cookie, ok := ctx.Cookie(SSOCookieName)
+			cookies, ok := ctx.(backend.Cookies)
+			if !ok { // un transporte sin cookies es un error de armado, no un anónimo
+				router.WriteError(ctx, backend.ErrNoCookies)
+				return
+			}
+			cookie, ok := cookies.Cookie(SSOCookieName)
 			if !ok {
 				next(ctx)
 				return

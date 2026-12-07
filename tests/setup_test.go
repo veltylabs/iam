@@ -3,21 +3,22 @@
 package tests
 
 import (
-	"webtyp.com/router/security"
 	"fmt"
 	"os"
 	"strings"
 	"testing"
 
+	"webtyp.com/router/security"
+
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/auth/authority"
 	"webtyp.com/model"
 	"webtyp.com/orm"
 	"webtyp.com/rbac"
-	"webtyp.com/router"
-	"webtyp.com/router/mock"
+	"webtyp.com/router/backend"
+	"webtyp.com/router/backend/mock"
 	"webtyp.com/sqlt"
 	"webtyp.com/storage/mem"
-	"github.com/veltylabs/iam/config"
 )
 
 // testPanelOrigin es el origen del panel en tests — lo que NewProductionBackend
@@ -112,7 +113,7 @@ func setupPanelWithOrigin(t *testing.T, adminEmail, origin string) (*config.Back
 	return b, r
 }
 
-func issueSSO(t *testing.T, b *config.Backend, userID string) router.Cookie {
+func issueSSO(t *testing.T, b *config.Backend, userID string) backend.Cookie {
 	t.Helper()
 	ctx := &mock.Context{}
 	if err := b.Auth.IssueSession(ctx, userID); err != nil {
@@ -125,7 +126,7 @@ func issueSSO(t *testing.T, b *config.Backend, userID string) router.Cookie {
 	return c
 }
 
-func issueStepUp(t *testing.T, b *config.Backend, userID string) router.Cookie {
+func issueStepUp(t *testing.T, b *config.Backend, userID string) backend.Cookie {
 	t.Helper()
 	ctx := &mock.Context{}
 	if err := b.Auth.IssueStepUpSession(ctx, userID); err != nil {
