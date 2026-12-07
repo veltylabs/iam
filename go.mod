@@ -81,7 +81,7 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.48 // indirect
-	webtyp.com/image v0.1.27 // indirect
+	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/input v0.2.9 // indirect
 	webtyp.com/js v0.1.11 // indirect
 	webtyp.com/jsvalue v0.1.23 // indirect
