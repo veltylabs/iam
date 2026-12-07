@@ -18,7 +18,7 @@ require (
 	webtyp.com/events v0.1.17
 	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
-	webtyp.com/form v0.4.85
+	webtyp.com/form v0.4.87
 	webtyp.com/github v0.0.3
 	webtyp.com/goflare v0.5.121
 	webtyp.com/html v0.0.36
