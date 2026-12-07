@@ -3,7 +3,7 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.81
+	webtyp.com/access v0.0.82
 	webtyp.com/auth v0.0.184
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.102
