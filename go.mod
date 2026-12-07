@@ -89,7 +89,7 @@ require (
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/palette v0.0.6 // indirect
+	webtyp.com/palette v0.0.29 // indirect
 	webtyp.com/preferences v0.0.2 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
 	webtyp.com/sitec v0.2.124 // indirect
