@@ -34,7 +34,7 @@ require (
 	webtyp.com/server v0.2.150
 	webtyp.com/sqlt v0.0.26
 	webtyp.com/storage v0.2.9
-	webtyp.com/svg v0.3.45
+	webtyp.com/svg v0.3.46
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.4
 	webtyp.com/user v0.3.29
