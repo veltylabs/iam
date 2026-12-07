@@ -33,7 +33,7 @@ require (
 	webtyp.com/securityevent v0.0.2
 	webtyp.com/server v0.2.148
 	webtyp.com/sqlt v0.0.26
-	webtyp.com/storage v0.2.8
+	webtyp.com/storage v0.2.9
 	webtyp.com/svg v0.3.45
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.4
