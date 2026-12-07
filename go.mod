@@ -61,7 +61,7 @@ require (
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/tools v0.52.0 // indirect
 	howett.net/plist v1.0.1 // indirect
-	webtyp.com/artifacts v0.1.19 // indirect
+	webtyp.com/artifacts v0.1.20 // indirect
 	webtyp.com/await v0.1.2 // indirect
 	webtyp.com/backoff v0.2.0 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
