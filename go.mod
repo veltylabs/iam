@@ -13,7 +13,7 @@ require (
 	webtyp.com/css v0.4.38
 	webtyp.com/ddl v0.0.62
 	webtyp.com/deploy v0.2.120
-	webtyp.com/dom v0.13.35
+	webtyp.com/dom v0.13.37
 	webtyp.com/env v0.1.5
 	webtyp.com/events v0.1.17
 	webtyp.com/fetch v0.1.34
@@ -92,7 +92,7 @@ require (
 	webtyp.com/palette v0.0.29 // indirect
 	webtyp.com/preferences v0.0.2 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/sitec v0.2.124 // indirect
+	webtyp.com/sitec v0.2.125 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.14 // indirect
 	webtyp.com/view v0.6.113 // indirect
