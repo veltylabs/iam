@@ -11,7 +11,7 @@ require (
 	webtyp.com/crud v0.0.23
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.38
-	webtyp.com/ddl v0.0.59
+	webtyp.com/ddl v0.0.62
 	webtyp.com/deploy v0.2.120
 	webtyp.com/dom v0.13.35
 	webtyp.com/env v0.1.5
