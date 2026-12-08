@@ -26,7 +26,7 @@ require (
 	webtyp.com/jwt v0.1.48
 	webtyp.com/lang v0.1.25
 	webtyp.com/layout v0.3.176
-	webtyp.com/model v0.2.31
+	webtyp.com/model v0.2.32
 	webtyp.com/orm v0.12.46
 	webtyp.com/rbac v0.0.58
 	webtyp.com/router v0.5.20
