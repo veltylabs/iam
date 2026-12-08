@@ -83,7 +83,7 @@ require (
 	webtyp.com/icons v0.0.48 // indirect
 	webtyp.com/image v0.1.30 // indirect
 	webtyp.com/input v0.2.15 // indirect
-	webtyp.com/js v0.1.11 // indirect
+	webtyp.com/js v0.1.12 // indirect
 	webtyp.com/jsvalue v0.1.23 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
