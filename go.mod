@@ -40,7 +40,7 @@ require (
 	webtyp.com/user v0.3.29
 	webtyp.com/webauthn v0.1.26
 	webtyp.com/widget v0.6.60
-	webtyp.com/widgetstyle v0.0.2
+	webtyp.com/widgetstyle v0.0.4
 )
 
 require (
