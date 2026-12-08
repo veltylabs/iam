@@ -28,7 +28,7 @@ require (
 	webtyp.com/layout v0.3.176
 	webtyp.com/model v0.2.32
 	webtyp.com/orm v0.12.46
-	webtyp.com/rbac v0.0.58
+	webtyp.com/rbac v0.0.75
 	webtyp.com/router v0.5.20
 	webtyp.com/securityevent v0.0.2
 	webtyp.com/server v0.2.150
