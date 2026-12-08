@@ -92,7 +92,7 @@ require (
 	webtyp.com/palette v0.0.29 // indirect
 	webtyp.com/preferences v0.0.2 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/sitec v0.2.125 // indirect
+	webtyp.com/sitec v0.2.135 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.14 // indirect
 	webtyp.com/view v0.6.118 // indirect
