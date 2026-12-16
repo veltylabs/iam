@@ -38,7 +38,7 @@ Workers de ~8.5–10.4 s a milisegundos.
 
 La reconciliación del esquema de la base de datos (tablas de `authority`,
 `rbac` y `projects`) se ejecuta de manera única en tiempo de despliegue desde
-CI usando el binario `cmd/migrate` contra la API HTTP de D1 (`NewD1Migrator`).
+CI usando el binario `migrate` contra la API HTTP de D1 (`NewD1Migrator`).
 
 ## 2. Qué NO es `iam`
 
@@ -393,7 +393,7 @@ dependencias; ver la de `veltylabs/misitio`):
 ### 8.6 — Esquema
 
 `audit_log` es una tabla nueva en `velty-iam-db`, propiedad de `iam` (junto a
-`project`). Se reconcilia en `cmd/migrate` como las demás (§1.1). `Project`
+`project`). Se reconcilia en `migrate` como las demás (§1.1). `Project`
 gana una columna `active` (1 = activo, 0 = desactivado; las filas previas a la
 migración se tratan como activas) para el desactivado reversible.
 

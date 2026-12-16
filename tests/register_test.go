@@ -1,12 +1,10 @@
-//go:build !wasm
-
 package tests
 
 import (
 	"testing"
 
 	"webtyp.com/router/backend/mock"
-	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 // TestRegister_MountsAuthRoutes is the regression test for the defect this
@@ -20,7 +18,7 @@ func TestRegister_MountsAuthRoutes(t *testing.T) {
 	backend := setupBackend(t)
 
 	r := &mock.Router{}
-	config.RegisterRoutes(r, backend, nil)
+	appbackend.RegisterRoutes(r, backend, nil)
 
 	cases := []struct {
 		method, path string

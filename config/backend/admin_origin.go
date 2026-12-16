@@ -1,6 +1,7 @@
-package config
+package backend
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/access"
 	"webtyp.com/auth/authority"
 	"webtyp.com/fmt"
@@ -45,7 +46,7 @@ func RequireSameOrigin(db *orm.DB, accessMod *access.Module, ids model.IDGenerat
 		if len(detail) > auditDetailMax {
 			detail = detail[:auditDetailMax]
 		}
-		if err := accessMod.Record(adminEmail, AuditOriginDenied, adminEmail, detail); err != nil {
+		if err := accessMod.Record(adminEmail, config.AuditOriginDenied, adminEmail, detail); err != nil {
 			fmt.Println("audit:", err)
 		}
 		ctx.WriteStatus(403)

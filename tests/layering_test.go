@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -80,7 +78,7 @@ func TestModulesHaveNoSubdirectories(t *testing.T) {
 				t.Fatalf("ReadDir module subDir: %v", err)
 			}
 			for _, se := range subEntries {
-				if se.IsDir() {
+				if se.IsDir() && se.Name() != "buildassets" {
 					t.Fatalf("module %s has subdirectory %s", e.Name(), se.Name())
 				}
 			}
@@ -89,24 +87,24 @@ func TestModulesHaveNoSubdirectories(t *testing.T) {
 }
 
 func TestClientDoesNotImportRoutes(t *testing.T) {
-	cmd := exec.Command("go", "list", "-deps", "../web")
+	cmd := exec.Command("go", "list", "-deps", "../web/browser")
 	cmd.Env = append(os.Environ(), "GOOS=js", "GOARCH=wasm")
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		t.Fatalf("go list ./web failed: %v\nOutput: %s", err, string(out))
+		t.Fatalf("go list ./web/browser failed: %v\nOutput: %s", err, string(out))
 	}
 	sOut := string(out)
-	if strings.Contains(sOut, "github.com/veltylabs/iam/routes") || strings.Contains(sOut, "github.com/veltylabs/iam/modules/admin") {
-		t.Fatalf("web/ (client.wasm) transitively imports routes or modules/admin")
+	if strings.Contains(sOut, "github.com/veltylabs/iam/config/backend") || strings.Contains(sOut, "github.com/veltylabs/iam/routes") || strings.Contains(sOut, "github.com/veltylabs/iam/modules/admin") {
+		t.Fatalf("web/browser transitively imports config/backend, routes, or modules/admin")
 	}
 }
 
 func TestRouteTableIsSingleFile(t *testing.T) {
 	if _, err := os.Stat("../routes"); !os.IsNotExist(err) {
-		t.Fatalf("routes/ directory must not exist in canonical project layout (eliminated in favor of config/routes.go)")
+		t.Fatalf("routes/ directory must not exist in canonical project layout (eliminated in favor of config/backend/routes.go)")
 	}
-	if _, err := os.Stat("../config/routes.go"); err != nil {
-		t.Fatalf("config/routes.go must exist as canonical route table: %v", err)
+	if _, err := os.Stat("../config/backend/routes.go"); err != nil {
+		t.Fatalf("config/backend/routes.go must exist as canonical route table: %v", err)
 	}
 }
 

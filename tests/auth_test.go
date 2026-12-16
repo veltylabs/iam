@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -8,6 +6,7 @@ import (
 	"webtyp.com/orm"
 	"webtyp.com/storage/mem"
 	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 // El motor de producción falla rápido si falta cualquier variable de
@@ -18,11 +17,11 @@ func TestProductionAuthFailsWithoutGoogleEnv(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ids: %v", err)
 	}
-	t.Setenv(config.EnvGoogleClientID, "")
-	t.Setenv(config.EnvGoogleSecret, "")
-	t.Setenv(config.EnvGoogleRedirectURL, "")
+	t.Setenv(appbackend.EnvGoogleClientID, "")
+	t.Setenv(appbackend.EnvGoogleSecret, "")
+	t.Setenv(appbackend.EnvGoogleRedirectURL, "")
 
-	if _, _, err := config.NewProductionAuth(db, ids); err == nil {
+	if _, _, err := appbackend.NewProductionAuth(db, ids); err == nil {
 		t.Errorf("expected error when Google OAuth env vars are missing")
 	}
 }

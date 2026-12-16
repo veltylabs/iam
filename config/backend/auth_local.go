@@ -1,8 +1,8 @@
-//go:build !wasm
 
-package config
+package backend
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/auth"
 	"webtyp.com/auth/authority"
 	"webtyp.com/auth/local"
@@ -77,7 +77,7 @@ func NewLocalAuthWithScenarios(db *orm.DB, ids model.IDGenerator, scenarios []lo
 	}
 	authMod.SetStepUpStrategy(stepUp)
 
-	pk, err := passkey.New(db, ids, authMod, report, LocalPanelOrigin)
+	pk, err := passkey.New(db, ids, authMod, report, config.LocalPanelOrigin)
 	if err != nil {
 		return nil, nil, err
 	}

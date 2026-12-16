@@ -1,10 +1,10 @@
 package tests
-
 import (
 	"os/exec"
 	"testing"
 
 	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 	"webtyp.com/deploy"
 )
 
@@ -28,22 +28,22 @@ func TestDeployDeclaration(t *testing.T) {
 	}
 
 	validKeys := map[string]bool{
-		config.EnvGoogleClientID:    true,
-		config.EnvGoogleSecret:      true,
-		config.EnvGoogleRedirectURL: true,
-		config.EnvJWTSecret:         true,
+		appbackend.EnvGoogleClientID:    true,
+		appbackend.EnvGoogleSecret:      true,
+		appbackend.EnvGoogleRedirectURL: true,
+		appbackend.EnvJWTSecret:         true,
 		config.EnvPanelOrigin:       true,
-		config.EnvAdminEmails:       true,
+		appbackend.EnvAdminEmails:       true,
 	}
 
 	for _, v := range plan.Vars {
 		if !validKeys[v.Key] {
-			t.Errorf("Var.Key %q not in valid config.Env* constants", v.Key)
+			t.Errorf("Var.Key %q not in valid appbackend.Env* constants", v.Key)
 		}
 	}
 	for _, s := range plan.Secrets {
 		if !validKeys[s.Key] {
-			t.Errorf("Secret.Key %q not in valid config.Env* constants", s.Key)
+			t.Errorf("Secret.Key %q not in valid appbackend.Env* constants", s.Key)
 		}
 	}
 

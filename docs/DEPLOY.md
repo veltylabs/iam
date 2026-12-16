@@ -78,5 +78,5 @@ curl https://iam.velty.cl/api/health
 # → {"ok":true}
 ```
 
-Cada push a `main` ejecuta `gotest`, la migración de esquema D1 (`go run ./cmd/migrate`)
+Cada push a `main` ejecuta `gotest`, la migración de esquema D1 (`go run ./migrate`)
 y `goflare deploy`.

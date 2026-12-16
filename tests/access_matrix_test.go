@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -10,6 +8,7 @@ import (
 
 	"github.com/veltylabs/iam/client"
 	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 	"webtyp.com/base64"
 	"webtyp.com/crypto/asym"
 	"webtyp.com/json"
@@ -33,29 +32,29 @@ var adminRoutes = []struct {
 	{"GET", config.PathHealthDB},
 }
 
-func setupAccessMatrix(t *testing.T) (*config.Backend, *mock.Router) {
+func setupAccessMatrix(t *testing.T) (*appbackend.Backend, *mock.Router) {
 	t.Helper()
 	b := setupBackend(t)
 	r := &mock.Router{}
 	r.Configure(mock.Config{
 		Authn:     b.Auth.Authenticate(),
-		Authorize: config.Authorizer(b.RBAC),
+		Authorize: appbackend.Authorizer(b.RBAC),
 	})
-	if err := config.EnsurePolicy(b.RBAC, b.Auth, b.Access, []string{"admin@example.com"}); err != nil {
+	if err := appbackend.EnsurePolicy(b.RBAC, b.Auth, b.Access, []string{"admin@example.com"}); err != nil {
 		t.Fatalf("EnsurePolicy: %v", err)
 	}
-	config.RegisterRoutes(r, b, []string{"admin@example.com"})
+	appbackend.RegisterRoutes(r, b, []string{"admin@example.com"})
 	return b, r
 }
 
-// T1: every /api/admin/* except me, plus /_routes and /api/health/db: anonymous -> 403
-func TestT1_AnonymousAdminRoutes403(t *testing.T) {
+// T1: every /api/admin/* except me, plus /_routes and /api/health/db: anonymous -> 401
+func TestT1_AnonymousAdminRoutes401(t *testing.T) {
 	_, r := setupAccessMatrix(t)
 	for _, route := range adminRoutes {
 		ctx := &mock.Context{InMethod: route.method, InPath: route.path}
 		r.Invoke(route.method, route.path, ctx)
-		if ctx.Status != 403 {
-			t.Errorf("T1 anonymous %s %s: got %d, want 403", route.method, route.path, ctx.Status)
+		if ctx.Status != 401 {
+			t.Errorf("T1 anonymous %s %s: got %d, want 401", route.method, route.path, ctx.Status)
 		}
 	}
 }
@@ -66,7 +65,7 @@ func TestT2_SSOOnlyMFARequired401(t *testing.T) {
 	adminU, err := b.Auth.UserByEmail("admin@example.com")
 	if err != nil {
 		adminU, _ = b.Auth.CreateUser("admin@example.com", "Admin", "")
-		_ = b.RBAC.AssignRole(config.IAMProjectID, adminU.Id, config.RoleIAMAdminID)
+		_ = b.RBAC.AssignRole(appbackend.IAMProjectID, adminU.Id, appbackend.RoleIAMAdminID)
 	}
 	c := issueSSO(t, b, adminU.Id)
 
@@ -111,7 +110,7 @@ func TestT4_AdminStepUp200(t *testing.T) {
 	adminU, err := b.Auth.UserByEmail("admin@example.com")
 	if err != nil {
 		adminU, _ = b.Auth.CreateUser("admin@example.com", "Admin", "")
-		_ = b.RBAC.AssignRole(config.IAMProjectID, adminU.Id, config.RoleIAMAdminID)
+		_ = b.RBAC.AssignRole(appbackend.IAMProjectID, adminU.Id, appbackend.RoleIAMAdminID)
 	}
 	c := issueStepUp(t, b, adminU.Id)
 	checkReq := func(method, path string, want int) {
@@ -135,14 +134,14 @@ func TestT5_MachineAssertionValidation(t *testing.T) {
 		t.Fatalf("GenerateKeyPair: %v", err)
 	}
 	projectID := "proj-t5"
-	_ = config.CreateProject(b.DB, projectID, "Proj T5", base64.URLEncode(pub))
-	_ = b.RBAC.AssignRole(config.IAMProjectID, projectID, config.RoleIAMClientID)
+	_ = appbackend.CreateProject(b.DB, projectID, "Proj T5", base64.URLEncode(pub))
+	_ = b.RBAC.AssignRole(appbackend.IAMProjectID, projectID, appbackend.RoleIAMClientID)
 
 	// 1. No bearer
 	ctxNoBearer := &mock.Context{InMethod: "POST", InPath: config.PathToken}
 	r.Invoke("POST", config.PathToken, ctxNoBearer)
-	if ctxNoBearer.Status != 403 {
-		t.Errorf("no bearer: got %d, want 403", ctxNoBearer.Status)
+	if ctxNoBearer.Status != 401 {
+		t.Errorf("no bearer: got %d, want 401", ctxNoBearer.Status)
 	}
 
 	// 2. Assertion for wrong URL (htu)
@@ -152,8 +151,8 @@ func TestT5_MachineAssertionValidation(t *testing.T) {
 	ctxWrong := &mock.Context{InMethod: "POST", InPath: config.PathToken}
 	ctxWrong.SetHeader("Authorization", "Bearer "+sigWrong)
 	r.Invoke("POST", config.PathToken, ctxWrong)
-	if ctxWrong.Status != 403 {
-		t.Errorf("wrong htu: got %d, want 403", ctxWrong.Status)
+	if ctxWrong.Status != 401 {
+		t.Errorf("wrong htu: got %d, want 401", ctxWrong.Status)
 	}
 
 	// 3. Replay assertion (same JTI twice)
@@ -169,12 +168,12 @@ func TestT5_MachineAssertionValidation(t *testing.T) {
 		t.Errorf("first assertion call: got 403, want authorized (got status %d)", ctxFirst.Status)
 	}
 
-	// Second call with identical token -> replayed assertion -> gate 403
+	// Second call with identical token -> replayed assertion -> gate 401
 	ctxSecond := &mock.Context{InMethod: "POST", InPath: config.PathToken}
 	ctxSecond.SetHeader("Authorization", "Bearer "+sigValid)
 	r.Invoke("POST", config.PathToken, ctxSecond)
-	if ctxSecond.Status != 403 {
-		t.Errorf("replayed assertion call: got %d, want 403", ctxSecond.Status)
+	if ctxSecond.Status != 401 {
+		t.Errorf("replayed assertion call: got %d, want 401", ctxSecond.Status)
 	}
 }
 
@@ -188,31 +187,31 @@ func TestT6_MachineInactiveOrNoKey(t *testing.T) {
 
 	// Inactive project
 	projInactive := "proj-inactive"
-	_ = config.CreateProject(b.DB, projInactive, "Inactive", base64.URLEncode(pub))
-	_ = config.SetProjectActive(b.DB, projInactive, false)
-	_ = b.RBAC.AssignRole(config.IAMProjectID, projInactive, config.RoleIAMClientID)
+	_ = appbackend.CreateProject(b.DB, projInactive, "Inactive", base64.URLEncode(pub))
+	_ = appbackend.SetProjectActive(b.DB, projInactive, false)
+	_ = b.RBAC.AssignRole(appbackend.IAMProjectID, projInactive, appbackend.RoleIAMClientID)
 
 	aInactive, _ := tinyjwt.NewClientAssertion(projInactive, b.Origin, "POST", b.Origin+config.PathToken)
 	sigInactive, _ := tinyjwt.SignClientAssertion(priv, aInactive)
 	ctxInactive := &mock.Context{InMethod: "POST", InPath: config.PathToken}
 	ctxInactive.SetHeader("Authorization", "Bearer "+sigInactive)
 	r.Invoke("POST", config.PathToken, ctxInactive)
-	if ctxInactive.Status != 403 {
-		t.Errorf("inactive project assertion: got %d, want 403", ctxInactive.Status)
+	if ctxInactive.Status != 401 {
+		t.Errorf("inactive project assertion: got %d, want 401", ctxInactive.Status)
 	}
 
 	// Project with no key
 	projNoKey := "proj-nokey"
-	_ = config.CreateProject(b.DB, projNoKey, "No Key", "")
-	_ = b.RBAC.AssignRole(config.IAMProjectID, projNoKey, config.RoleIAMClientID)
+	_ = appbackend.CreateProject(b.DB, projNoKey, "No Key", "")
+	_ = b.RBAC.AssignRole(appbackend.IAMProjectID, projNoKey, appbackend.RoleIAMClientID)
 
 	aNoKey, _ := tinyjwt.NewClientAssertion(projNoKey, b.Origin, "POST", b.Origin+config.PathToken)
 	sigNoKey, _ := tinyjwt.SignClientAssertion(priv, aNoKey)
 	ctxNoKey := &mock.Context{InMethod: "POST", InPath: config.PathToken}
 	ctxNoKey.SetHeader("Authorization", "Bearer "+sigNoKey)
 	r.Invoke("POST", config.PathToken, ctxNoKey)
-	if ctxNoKey.Status != 403 {
-		t.Errorf("project with no key assertion: got %d, want 403", ctxNoKey.Status)
+	if ctxNoKey.Status != 401 {
+		t.Errorf("project with no key assertion: got %d, want 401", ctxNoKey.Status)
 	}
 }
 
@@ -224,8 +223,8 @@ func TestT7_MachineOperations(t *testing.T) {
 		t.Fatalf("GenerateKeyPair: %v", err)
 	}
 	projectID := "proj-t7"
-	_ = config.CreateProject(b.DB, projectID, "Proj T7", base64.URLEncode(pub))
-	_ = b.RBAC.AssignRole(config.IAMProjectID, projectID, config.RoleIAMClientID)
+	_ = appbackend.CreateProject(b.DB, projectID, "Proj T7", base64.URLEncode(pub))
+	_ = b.RBAC.AssignRole(appbackend.IAMProjectID, projectID, appbackend.RoleIAMClientID)
 	_ = b.RBAC.CreateRole(projectID, "r1", "editor", "Editor", "")
 
 	sign := func(method, path string) string {
@@ -308,15 +307,15 @@ func TestAdminMe(t *testing.T) {
 	adminU, err := b.Auth.UserByEmail("admin@example.com")
 	if err != nil {
 		adminU, _ = b.Auth.CreateUser("admin@example.com", "Admin", "")
-		_ = b.RBAC.AssignRole(config.IAMProjectID, adminU.Id, config.RoleIAMAdminID)
+		_ = b.RBAC.AssignRole(appbackend.IAMProjectID, adminU.Id, appbackend.RoleIAMAdminID)
 	}
 	nonAdminU, _ := b.Auth.CreateUser("user@example.com", "User", "")
 
-	// 1. Anonymous -> 403
+	// 1. Anonymous -> 401
 	ctxAnon := &mock.Context{InMethod: "GET", InPath: config.PathAdminMe}
 	r.Invoke("GET", config.PathAdminMe, ctxAnon)
-	if ctxAnon.Status != 403 {
-		t.Errorf("me anonymous: got %d, want 403", ctxAnon.Status)
+	if ctxAnon.Status != 401 {
+		t.Errorf("me anonymous: got %d, want 401", ctxAnon.Status)
 	}
 
 	// 2. SSO admin -> 200, IsAdmin=true, MultiFactor=false
@@ -368,22 +367,22 @@ func TestEnsurePolicyIdempotent(t *testing.T) {
 	adminEmail := "admin@example.com"
 	u, _ := b.Auth.CreateUser(adminEmail, "Admin", "")
 
-	err1 := config.EnsurePolicy(b.RBAC, b.Auth, b.Access, []string{adminEmail})
+	err1 := appbackend.EnsurePolicy(b.RBAC, b.Auth, b.Access, []string{adminEmail})
 	if err1 != nil {
 		t.Fatalf("first EnsurePolicy: %v", err1)
 	}
-	roles1, _ := b.RBAC.GetUserRoles(config.IAMProjectID, u.Id)
+	roles1, _ := b.RBAC.GetUserRoles(appbackend.IAMProjectID, u.Id)
 
-	err2 := config.EnsurePolicy(b.RBAC, b.Auth, b.Access, []string{adminEmail})
+	err2 := appbackend.EnsurePolicy(b.RBAC, b.Auth, b.Access, []string{adminEmail})
 	if err2 != nil {
 		t.Fatalf("second EnsurePolicy: %v", err2)
 	}
-	roles2, _ := b.RBAC.GetUserRoles(config.IAMProjectID, u.Id)
+	roles2, _ := b.RBAC.GetUserRoles(appbackend.IAMProjectID, u.Id)
 
 	if len(roles1) != len(roles2) || len(roles1) == 0 {
 		t.Errorf("roles count mismatch or empty: %d vs %d", len(roles1), len(roles2))
 	}
-	if !b.RBAC.Can(config.IAMProjectID, u.Id, config.ResourceProject, model.Read) {
+	if !b.RBAC.Can(appbackend.IAMProjectID, u.Id, appbackend.ResourceProject, model.Read) {
 		t.Error("admin user does not have permission after EnsurePolicy")
 	}
 }
@@ -392,10 +391,10 @@ func TestEnsurePolicyIdempotent(t *testing.T) {
 func TestSetProjectKeyValidation(t *testing.T) {
 	b := setupBackend(t)
 	const proj = "proj-keys"
-	_ = config.CreateProject(b.DB, proj, "Proj Keys", "")
+	_ = appbackend.CreateProject(b.DB, proj, "Proj Keys", "")
 
 	// Garbage key
-	errGarbage := config.SetProjectKey(b.DB, proj, "not-a-valid-key")
+	errGarbage := appbackend.SetProjectKey(b.DB, proj, "not-a-valid-key")
 	if errGarbage == nil {
 		t.Error("expected error for garbage public key, got nil")
 	}
@@ -405,7 +404,7 @@ func TestSetProjectKeyValidation(t *testing.T) {
 	if err != nil {
 		t.Fatalf("GenerateKeyPair: %v", err)
 	}
-	errValid := config.SetProjectKey(b.DB, proj, base64.URLEncode(pub))
+	errValid := appbackend.SetProjectKey(b.DB, proj, base64.URLEncode(pub))
 	if errValid != nil {
 		t.Errorf("unexpected error for valid SPKI: %v", errValid)
 	}
@@ -429,8 +428,8 @@ func TestConsumerClientEndToEnd(t *testing.T) {
 		t.Fatalf("GenerateKeyPair: %v", err)
 	}
 	projectID := "proj-consumer-e2e"
-	_ = config.CreateProject(b.DB, projectID, "Consumer E2E", base64.URLEncode(pub))
-	_ = b.RBAC.AssignRole(config.IAMProjectID, projectID, config.RoleIAMClientID)
+	_ = appbackend.CreateProject(b.DB, projectID, "Consumer E2E", base64.URLEncode(pub))
+	_ = b.RBAC.AssignRole(appbackend.IAMProjectID, projectID, appbackend.RoleIAMClientID)
 	_ = b.RBAC.CreateRole(projectID, "r1", "editor", "Editor", "")
 
 	u, err := b.Auth.CreateUser("consumeruser@example.com", "Consumer User", "")

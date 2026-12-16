@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -8,11 +6,11 @@ import (
 	"webtyp.com/orm"
 	"webtyp.com/router/backend/mock"
 	"webtyp.com/storage/mem"
-	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 func TestHealthDoesNotTouchDB(t *testing.T) {
-	handler := config.Health()
+	handler := appbackend.Health()
 	ctx := &mock.Context{}
 	handler(ctx)
 
@@ -25,7 +23,7 @@ func TestHealthDoesNotTouchDB(t *testing.T) {
 }
 
 func TestHealthDBReportsFailure(t *testing.T) {
-	handler := config.HealthDB(nil)
+	handler := appbackend.HealthDB(nil)
 	ctx := &mock.Context{}
 	handler(ctx)
 
@@ -39,7 +37,7 @@ func TestHealthDBReportsFailure(t *testing.T) {
 
 func TestHealthDBReportsSuccess(t *testing.T) {
 	db := orm.New(mem.New())
-	handler := config.HealthDB(db)
+	handler := appbackend.HealthDB(db)
 	ctx := &mock.Context{}
 	handler(ctx)
 

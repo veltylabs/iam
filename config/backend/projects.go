@@ -1,6 +1,7 @@
-package config
+package backend
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/base64"
 	"webtyp.com/crypto/asym"
 	"webtyp.com/ddl"
@@ -42,11 +43,11 @@ func IsProjectInactive(err error) bool {
 //
 // Deliberately not called from NewProductionBackend: schema reconciliation
 // is deploy-time work. Doing it per process start cost ~10 D1 round trips
-// on every isolate cold start (8.5–10.4 s measured). cmd/migrate calls this
+// on every isolate cold start (8.5–10.4 s measured). migrate calls this
 // once, from CI.
 func MigrateSchema(conn ddl.Execer, ddlCompiler ddl.Compiler) error {
 	d := ddl.New(conn, ddlCompiler)
-	if err := d.Sync(&Project{}); err != nil {
+	if err := d.Sync(&config.Project{}); err != nil {
 		return err
 	}
 	_, err := conn.Exec("UPDATE project SET active = 1 WHERE active IS NULL OR active = 0")
@@ -75,7 +76,7 @@ func CreateProject(db *orm.DB, id, name, publicKeyB64 string) error {
 			return err
 		}
 	}
-	return db.Create(&Project{
+	return db.Create(&config.Project{
 		Id:              id,
 		Name:            name,
 		ClientPublicKey: publicKeyB64,
@@ -90,8 +91,9 @@ func SetProjectKey(db *orm.DB, projectID, publicKeyB64 string) error {
 	if _, err := validatePublicKey(publicKeyB64); err != nil {
 		return err
 	}
-	qb := db.Query(&Project{}).Where(Project_.Id).Eq(projectID)
-	rows, err := ReadAllProject(qb)
+	qb := db.Query(&config.Project{}).Where(config.Project_.Id).Eq(projectID)
+	var rows config.ProjectList
+	err := qb.ReadList(&rows)
 	if err != nil {
 		return err
 	}
@@ -100,13 +102,14 @@ func SetProjectKey(db *orm.DB, projectID, publicKeyB64 string) error {
 	}
 	proj := rows[0]
 	proj.ClientPublicKey = publicKeyB64
-	return db.Update(proj, storage.Eq(Project_.Id, projectID))
+	return db.Update(proj, storage.Eq(config.Project_.Id, projectID))
 }
 
 // SetProjectActive activa o desactiva un proyecto. ErrProjectNotFound si no existe.
 func SetProjectActive(db *orm.DB, projectID string, active bool) error {
-	qb := db.Query(&Project{}).Where(Project_.Id).Eq(projectID)
-	rows, err := ReadAllProject(qb)
+	qb := db.Query(&config.Project{}).Where(config.Project_.Id).Eq(projectID)
+	var rows config.ProjectList
+	err := qb.ReadList(&rows)
 	if err != nil {
 		return err
 	}
@@ -119,13 +122,15 @@ func SetProjectActive(db *orm.DB, projectID string, active bool) error {
 	} else {
 		proj.Active = 0
 	}
-	return db.Update(proj, storage.Eq(Project_.Id, projectID))
+	return db.Update(proj, storage.Eq(config.Project_.Id, projectID))
 }
 
 // ListProjects devuelve todos los proyectos ordenados por created_at asc.
-func ListProjects(db *orm.DB) (ProjectList, error) {
-	qb := db.Query(&Project{}).OrderBy(Project_.CreatedAt).Asc()
-	return ReadAllProject(qb)
+func ListProjects(db *orm.DB) (config.ProjectList, error) {
+	qb := db.Query(&config.Project{}).OrderBy(config.Project_.CreatedAt).Asc()
+	var list config.ProjectList
+	err := qb.ReadList(&list)
+	return list, err
 }
 
 // ProjectKeys implements clientassertion.ClientKeys for machine client assertions.
@@ -140,8 +145,9 @@ func (k ProjectKeys) ClientPublicKey(clientID string) ([]byte, error) {
 	if k.DB == nil {
 		return nil, ErrProjectNotFound
 	}
-	qb := k.DB.Query(&Project{}).Where(Project_.Id).Eq(clientID)
-	rows, err := ReadAllProject(qb)
+	qb := k.DB.Query(&config.Project{}).Where(config.Project_.Id).Eq(clientID)
+	var rows config.ProjectList
+	err := qb.ReadList(&rows)
 	if err != nil {
 		return nil, err
 	}

@@ -1,4 +1,4 @@
-package config
+package backend
 
 import (
 	"webtyp.com/auth/authority"
@@ -13,7 +13,7 @@ import (
 // disjuntas y ordena sus modelos internamente.
 //
 // Es el único sitio que enumera las tres migraciones: `web/server.go` (dev
-// local) y los tests lo llaman en vez de repetir el trío. `cmd/migrate`
+// local) y los tests lo llaman en vez de repetir el trío. `migrate`
 // (deploy contra D1) mantiene sus pasos nombrados a propósito, para que el
 // log del deploy diga qué parte falló.
 func MigrateAll(conn ddl.Execer, compiler ddl.Compiler) error {

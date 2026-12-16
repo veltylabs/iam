@@ -1,8 +1,6 @@
-//go:build !wasm
-
 // Command migrate reconciles iam's database schema. It runs once per
 // deploy, from CI, against D1's HTTP API — never inside the Worker, whose
-// main() must not do schema I/O (see config.MigrateSchema: ~10 D1 round
+// main() must not do schema I/O (see appbackend.MigrateSchema: ~10 D1 round
 // trips on every isolate cold start).
 package main
 
@@ -14,7 +12,7 @@ import (
 	"webtyp.com/goflare"
 	"webtyp.com/rbac"
 	"webtyp.com/sqlt"
-	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 func main() {
@@ -37,7 +35,7 @@ func main() {
 	}{
 		{"authority", func() error { return authority.Migrate(conn, compiler) }},
 		{"rbac", func() error { return rbac.Migrate(conn, compiler) }},
-		{"projects", func() error { return config.MigrateSchema(conn, compiler) }},
+		{"projects", func() error { return appbackend.MigrateSchema(conn, compiler) }},
 	}
 	for _, s := range steps {
 		if err := s.run(); err != nil {

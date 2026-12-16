@@ -1,6 +1,7 @@
-package config
+package backend
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/access"
 	"webtyp.com/auth/authority"
 	"webtyp.com/auth/clientassertion"
@@ -28,9 +29,9 @@ type Backend struct {
 
 // NewProductionBackend inicializa identidad, RBAC, política y machine clients para producción.
 func NewProductionBackend(db *orm.DB, ids model.IDGenerator) (*Backend, error) {
-	panelOrigin := env.Get(EnvPanelOrigin)
+	panelOrigin := env.Get(config.EnvPanelOrigin)
 	if panelOrigin == "" {
-		return nil, fmt.Errf("iam: missing required environment variable %s", EnvPanelOrigin)
+		return nil, fmt.Errf("iam: missing required environment variable %s", config.EnvPanelOrigin)
 	}
 
 	authMod, rbacSvc, err := NewProductionAuth(db, ids)

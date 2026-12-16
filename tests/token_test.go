@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -9,6 +7,7 @@ import (
 	tinyjwt "webtyp.com/jwt"
 	"webtyp.com/router/backend/mock"
 	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 // TestIssueAuthToken_UsesMostRestrictiveRoleTTL proves the differentiated
@@ -28,7 +27,7 @@ func TestIssueAuthToken_UsesMostRestrictiveRoleTTL(t *testing.T) {
 		t.Fatalf("AssignRole: %v", err)
 	}
 
-	token, err := config.IssueAuthToken(backend.RBAC, backend.JWTSecret, projectID, "user-1")
+	token, err := appbackend.IssueAuthToken(backend.RBAC, backend.JWTSecret, projectID, "user-1")
 	if err != nil {
 		t.Fatalf("IssueAuthToken: %v", err)
 	}
@@ -40,7 +39,7 @@ func TestIssueAuthToken_UsesMostRestrictiveRoleTTL(t *testing.T) {
 		t.Fatalf("outcome: got %v, want valid", outcome)
 	}
 	if got := claims.Exp - claims.Iat; got != 300 {
-		t.Errorf("ttl: got %d, want 300 (the role's SessionTTL, not DefaultAuthTokenTTL=%d)", got, config.DefaultAuthTokenTTL)
+		t.Errorf("ttl: got %d, want 300 (the role's SessionTTL, not DefaultAuthTokenTTL=%d)", got, appbackend.DefaultAuthTokenTTL)
 	}
 	if claims.Aud != projectID {
 		t.Errorf("aud: got %q, want %q", claims.Aud, projectID)
@@ -53,7 +52,7 @@ func TestIssueAuthToken_UsesMostRestrictiveRoleTTL(t *testing.T) {
 func TestToken_ReturnsUserProfileAndClaims(t *testing.T) {
 	backend := setupBackend(t)
 	const projectID = "proj-1"
-	if err := config.CreateProject(backend.DB, projectID, "Proj One", ""); err != nil {
+	if err := appbackend.CreateProject(backend.DB, projectID, "Proj One", ""); err != nil {
 		t.Fatalf("CreateProject: %v", err)
 	}
 	u, err := backend.Auth.CreateUser("session@test.com", "Session User", "")
@@ -65,12 +64,12 @@ func TestToken_ReturnsUserProfileAndClaims(t *testing.T) {
 	if err := backend.Auth.IssueSession(mockCtx, u.Id); err != nil {
 		t.Fatalf("IssueSession: %v", err)
 	}
-	ssoCookie, ok := mockCtx.Cookie(config.CookieSession)
+	ssoCookie, ok := mockCtx.Cookie(appbackend.CookieSession)
 	if !ok {
 		t.Fatal("cookie not set")
 	}
 
-	handler := config.Token(backend.DB, backend.Auth, backend.RBAC, backend.Access, backend.JWTSecret, backend.IDs)
+	handler := appbackend.Token(backend.DB, backend.Auth, backend.RBAC, backend.Access, backend.JWTSecret, backend.IDs)
 	ctx := &mock.Context{InMethod: "POST"}
 	ctx.SetUserID(projectID)
 
@@ -107,10 +106,10 @@ func TestToken_ReturnsUserProfileAndClaims(t *testing.T) {
 func TestResolveUser_CreatesThenReusesSameSub(t *testing.T) {
 	backend := setupBackend(t)
 	const projectID = "proj-1"
-	if err := config.CreateProject(backend.DB, projectID, "Proj One", ""); err != nil {
+	if err := appbackend.CreateProject(backend.DB, projectID, "Proj One", ""); err != nil {
 		t.Fatalf("CreateProject: %v", err)
 	}
-	handler := config.ResolveUser(backend.DB, backend.Auth, backend.Access, backend.IDs)
+	handler := appbackend.ResolveUser(backend.DB, backend.Auth, backend.Access, backend.IDs)
 
 	call := func() (int, config.ResolveUserResponse) {
 		ctx := &mock.Context{InMethod: "POST"}

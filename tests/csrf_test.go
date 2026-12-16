@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -8,6 +6,7 @@ import (
 
 	"webtyp.com/router/backend/mock"
 	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 // adminPostPaths son las ocho rutas POST de /api/admin/* que mutan estado.
@@ -35,7 +34,7 @@ func TestAdminMutationRejectsCrossSite(t *testing.T) {
 	}
 
 	// El estado no cambió: ningún proyecto se creó por el camino denegado.
-	projects, err := config.ListProjects(b.DB)
+	projects, err := appbackend.ListProjects(b.DB)
 	if err != nil {
 		t.Fatalf("ListProjects: %v", err)
 	}

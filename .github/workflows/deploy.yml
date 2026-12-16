@@ -41,5 +41,5 @@ jobs:
           d1-binding: DB
           d1-name: velty-iam-db
           test: './tests/...'
-          pre-deploy: 'go run ./cmd/migrate'
+          pre-deploy: 'go run ./migrate'
           deploy: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}

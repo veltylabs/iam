@@ -1,8 +1,8 @@
-//go:build !wasm
 
-package config
+package backend
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/access"
 	"webtyp.com/auth/clientassertion"
 	"webtyp.com/env"
@@ -18,9 +18,9 @@ var LocalJWTSecret = []byte("iam-local-dev-secret-do-not-use-in-prod")
 
 // NewLocalBackend inicializa el mismo motor para desarrollo.
 func NewLocalBackend(db *orm.DB, ids model.IDGenerator) (*Backend, error) {
-	panelOrigin := env.Get(EnvPanelOrigin)
+	panelOrigin := env.Get(config.EnvPanelOrigin)
 	if panelOrigin == "" {
-		panelOrigin = LocalPanelOrigin
+		panelOrigin = config.LocalPanelOrigin
 	}
 
 	authMod, rbacSvc, err := NewLocalAuth(db, ids)

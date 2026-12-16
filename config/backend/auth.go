@@ -1,6 +1,7 @@
-package config
+package backend
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/auth"
 	"webtyp.com/auth/authority"
 	"webtyp.com/auth/oauth2"
@@ -102,7 +103,7 @@ func NewProductionAuth(db *orm.DB, ids model.IDGenerator) (*authority.Module, *r
 	}
 	authMod.SetStepUpStrategy(stepUp)
 
-	origin := env.Get(EnvPanelOrigin)
+	origin := env.Get(config.EnvPanelOrigin)
 	if origin != "" {
 		pk, err := passkey.New(db, ids, authMod, report, origin)
 		if err != nil {

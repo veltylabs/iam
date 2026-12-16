@@ -1,5 +1,3 @@
-//go:build wasm
-
 package main
 
 import (
@@ -7,6 +5,7 @@ import (
 	"webtyp.com/cloudflare/edge"
 	"webtyp.com/fmt"
 	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 func main() {
@@ -22,7 +21,7 @@ func main() {
 		return
 	}
 
-	backend, err := config.NewProductionBackend(db, ids)
+	backend, err := appbackend.NewProductionBackend(db, ids)
 	if err != nil {
 		fmt.Println("backend:", err)
 		return
@@ -30,8 +29,8 @@ func main() {
 
 	r := edge.NewRouter(edge.Config{
 		Authn:     backend.Auth.Authenticate(),
-		Authorize: config.Authorizer(backend.RBAC),
+		Authorize: appbackend.Authorizer(backend.RBAC),
 	})
-	config.RegisterRoutes(r, backend, config.PanelAdminList())
+	appbackend.RegisterRoutes(r, backend, appbackend.PanelAdminList())
 	edge.Serve(r)
 }

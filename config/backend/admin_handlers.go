@@ -1,6 +1,7 @@
-package config
+package backend
 
 import (
+	"github.com/veltylabs/iam/config"
 	"webtyp.com/access"
 	"webtyp.com/auth/authority"
 	"webtyp.com/auth/passkey"
@@ -37,13 +38,14 @@ func Me(db *orm.DB, authMod *authority.Module, rbacSvc *rbac.Service) router.Han
 		isAdmin := rbacSvc.Can(IAMProjectID, uid, ResourceProject, model.Read)
 
 		qb := db.Query(&passkey.PasskeyCredential{}).Where(passkey.PasskeyCredential_.UserId).Eq(uid)
-		creds, err := passkey.ReadAllPasskeyCredential(qb)
+		var creds passkey.PasskeyCredentialList
+		err = qb.ReadList(&creds)
 		hasPasskey := err == nil && len(creds) > 0
 
 		multiFactor := ctx.Assurance() == model.AssuranceMultiFactor
 
 		ctx.WriteStatus(200)
-		_ = ctx.Encode(&AdminMeResponse{
+		_ = ctx.Encode(&config.AdminMeResponse{
 			Email:       u.Email,
 			Name:        u.Name,
 			IsAdmin:     isAdmin,
@@ -61,9 +63,9 @@ func ListProjectsHandler(db *orm.DB) router.HandlerFunc {
 			ctx.WriteStatus(500)
 			return
 		}
-		views := make([]AdminProjectView, 0, len(projects))
+		views := make([]config.AdminProjectView, 0, len(projects))
 		for _, p := range projects {
-			views = append(views, AdminProjectView{
+			views = append(views, config.AdminProjectView{
 				Id:        p.Id,
 				Name:      p.Name,
 				Active:    p.Active != 0,
@@ -71,14 +73,14 @@ func ListProjectsHandler(db *orm.DB) router.HandlerFunc {
 			})
 		}
 		ctx.WriteStatus(200)
-		_ = ctx.Encode(&AdminProjectsResponse{Projects: views})
+		_ = ctx.Encode(&config.AdminProjectsResponse{Projects: views})
 	}
 }
 
 // CreateProjectHandler crea un nuevo proyecto.
 func CreateProjectHandler(db *orm.DB, accessMod *access.Module, ids model.IDGenerator, authMod *authority.Module, rbacSvc *rbac.Service) router.HandlerFunc {
 	return func(ctx router.Context) {
-		var req AdminCreateProjectRequest
+		var req config.AdminCreateProjectRequest
 		if err := ctx.Decode(&req); err != nil || fmt.TrimSpace(req.Name) == "" {
 			ctx.WriteStatus(400)
 			return
@@ -92,11 +94,11 @@ func CreateProjectHandler(db *orm.DB, accessMod *access.Module, ids model.IDGene
 		_ = rbacSvc.AssignRoleByCode(IAMProjectID, id, RoleIAMClient)
 
 		adminEmail := adminEmailOf(authMod, ctx)
-		if err := accessMod.Record(adminEmail, AuditProjectCreate, id, req.Name); err != nil {
+		if err := accessMod.Record(adminEmail, config.AuditProjectCreate, id, req.Name); err != nil {
 			fmt.Println("audit:", err)
 		}
 		ctx.WriteStatus(201)
-		_ = ctx.Encode(&AdminProjectIDRequest{
+		_ = ctx.Encode(&config.AdminProjectIDRequest{
 			ProjectId: id,
 		})
 	}
@@ -105,7 +107,7 @@ func CreateProjectHandler(db *orm.DB, accessMod *access.Module, ids model.IDGene
 // SetProjectKeyHandler replaces a project's public key.
 func SetProjectKeyHandler(db *orm.DB, accessMod *access.Module, ids model.IDGenerator, authMod *authority.Module) router.HandlerFunc {
 	return func(ctx router.Context) {
-		var req AdminProjectKeyRequest
+		var req config.AdminProjectKeyRequest
 		if err := ctx.Decode(&req); err != nil || fmt.TrimSpace(req.ProjectId) == "" {
 			ctx.WriteStatus(400)
 			return
@@ -119,11 +121,11 @@ func SetProjectKeyHandler(db *orm.DB, accessMod *access.Module, ids model.IDGene
 			return
 		}
 		adminEmail := adminEmailOf(authMod, ctx)
-		if err := accessMod.Record(adminEmail, AuditProjectRotate, req.ProjectId, ""); err != nil {
+		if err := accessMod.Record(adminEmail, config.AuditProjectRotate, req.ProjectId, ""); err != nil {
 			fmt.Println("audit:", err)
 		}
 		ctx.WriteStatus(200)
-		_ = ctx.Encode(&AdminProjectIDRequest{
+		_ = ctx.Encode(&config.AdminProjectIDRequest{
 			ProjectId: req.ProjectId,
 		})
 	}
@@ -132,7 +134,7 @@ func SetProjectKeyHandler(db *orm.DB, accessMod *access.Module, ids model.IDGene
 // SetActiveHandler activa o desactiva un proyecto.
 func SetActiveHandler(db *orm.DB, accessMod *access.Module, ids model.IDGenerator, authMod *authority.Module) router.HandlerFunc {
 	return func(ctx router.Context) {
-		var req AdminSetActiveRequest
+		var req config.AdminSetActiveRequest
 		if err := ctx.Decode(&req); err != nil || fmt.TrimSpace(req.ProjectId) == "" {
 			ctx.WriteStatus(400)
 			return
@@ -145,16 +147,16 @@ func SetActiveHandler(db *orm.DB, accessMod *access.Module, ids model.IDGenerato
 			ctx.WriteStatus(500)
 			return
 		}
-		action := AuditProjectActivate
+		action := config.AuditProjectActivate
 		if !req.Active {
-			action = AuditProjectDeactivate
+			action = config.AuditProjectDeactivate
 		}
 		adminEmail := adminEmailOf(authMod, ctx)
 		if err := accessMod.Record(adminEmail, action, req.ProjectId, ""); err != nil {
 			fmt.Println("audit:", err)
 		}
 		ctx.WriteStatus(200)
-		_ = ctx.Encode(&AdminProjectIDRequest{ProjectId: req.ProjectId})
+		_ = ctx.Encode(&config.AdminProjectIDRequest{ProjectId: req.ProjectId})
 	}
 }
 

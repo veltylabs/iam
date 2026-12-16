@@ -1,4 +1,4 @@
-package config
+package backend
 
 import (
 	"webtyp.com/env"

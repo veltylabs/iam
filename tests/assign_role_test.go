@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package tests
 
 import (
@@ -8,6 +6,7 @@ import (
 	"webtyp.com/json"
 	"webtyp.com/router/backend/mock"
 	"github.com/veltylabs/iam/config"
+	appbackend "github.com/veltylabs/iam/config/backend"
 )
 
 // TestAssignRoleUnknownCode404: /api/roles/assign ya no crea roles. Un
@@ -16,7 +15,7 @@ import (
 func TestAssignRoleUnknownCode404(t *testing.T) {
 	backend := setupBackend(t)
 	const projectID = "proj-assign-404"
-	if err := config.CreateProject(backend.DB, projectID, "Proj Assign 404", ""); err != nil {
+	if err := appbackend.CreateProject(backend.DB, projectID, "Proj Assign 404", ""); err != nil {
 		t.Fatalf("CreateProject: %v", err)
 	}
 	u, err := backend.Auth.CreateUser("unknown404@test.com", "Unknown404", "")
@@ -24,7 +23,7 @@ func TestAssignRoleUnknownCode404(t *testing.T) {
 		t.Fatalf("CreateUser: %v", err)
 	}
 
-	handler := config.AssignRole(backend.DB, backend.RBAC, backend.Access, backend.IDs)
+	handler := appbackend.AssignRole(backend.DB, backend.RBAC, backend.Access, backend.IDs)
 	call := func(roleCode string) int {
 		ctx := &mock.Context{InMethod: "POST"}
 		ctx.SetUserID(projectID)

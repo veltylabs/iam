@@ -1,4 +1,4 @@
-package config
+package backend
 
 import (
 	"webtyp.com/access"
@@ -74,7 +74,7 @@ func isAlreadyExistsErr(err error) bool {
 // an email does not revoke. Revocation is done in the panel and audited.
 //
 // Where it runs: in NewProductionBackend and the local backend, right after
-// auth/rbac are built. Why not in cmd/migrate: goflare.NewD1Migrator
+// auth/rbac are built. Why not in migrate: goflare.NewD1Migrator
 // returns a ddl.Execer that runs DDL only and cannot run the orm queries
 // seeding needs. The cost is ~2 + 2N D1 queries per isolate cold start
 // (N = admin emails). They are idempotent and data, not schema.
