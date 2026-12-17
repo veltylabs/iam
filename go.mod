@@ -3,37 +3,37 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.106
-	webtyp.com/auth v0.0.239
+	webtyp.com/access v0.0.107
+	webtyp.com/auth v0.0.240
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
-	webtyp.com/components v0.8.100
-	webtyp.com/crud v0.0.54
+	webtyp.com/components v0.8.102
+	webtyp.com/crud v0.0.55
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.44
-	webtyp.com/ddl v0.0.67
+	webtyp.com/ddl v0.0.68
 	webtyp.com/deploy v0.2.120
-	webtyp.com/dom v0.13.45
+	webtyp.com/dom v0.13.46
 	webtyp.com/env v0.1.7
 	webtyp.com/events v0.1.23
 	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.95
 	webtyp.com/github v0.0.7
-	webtyp.com/goflare v0.5.157
+	webtyp.com/goflare v0.5.158
 	webtyp.com/html v0.0.41
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.55
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.191
+	webtyp.com/layout v0.3.194
 	webtyp.com/model v0.2.37
 	webtyp.com/orm v0.12.77
-	webtyp.com/rbac v0.0.88
+	webtyp.com/rbac v0.0.90
 	webtyp.com/router v0.5.28
 	webtyp.com/securityevent v0.0.12
 	webtyp.com/server v0.2.160
-	webtyp.com/sqlt v0.0.34
-	webtyp.com/storage v0.2.15
+	webtyp.com/sqlt v0.0.35
+	webtyp.com/storage v0.2.16
 	webtyp.com/svg v0.3.55
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.7
@@ -92,10 +92,10 @@ require (
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/palette v0.0.47 // indirect
-	webtyp.com/preferences v0.0.32 // indirect
+	webtyp.com/preferences v0.0.33 // indirect
 	webtyp.com/pwa v0.2.64 // indirect
 	webtyp.com/sitec v0.2.142 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.16 // indirect
-	webtyp.com/view v0.6.133 // indirect
+	webtyp.com/view v0.6.135 // indirect
 )
