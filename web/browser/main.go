@@ -4,11 +4,13 @@ import (
 	"webtyp.com/dom"
 	"webtyp.com/fetch"
 	"webtyp.com/json"
+	webauthnfrontend "webtyp.com/webauthn/frontend"
 	"github.com/veltylabs/iam/config"
 	"github.com/veltylabs/iam/modules/panel"
 )
 
 func main() {
+	panel.SetPasskeys(webauthnfrontend.Ceremonies{})
 	panel.SetOnMFARequired(func() {
 		panel.ShowStepUp(loadMe)
 	})

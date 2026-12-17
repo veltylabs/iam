@@ -1,49 +1,21 @@
 package panel
 
 import (
-	"webtyp.com/auth/passkey"
+	"webtyp.com/auth/passkey/wire"
 	"webtyp.com/base64"
 	"webtyp.com/components/actionbutton"
 	"webtyp.com/dom"
 	"webtyp.com/fetch"
 	"webtyp.com/html"
 	"webtyp.com/json"
-	"webtyp.com/model"
 	"webtyp.com/webauthn"
 )
 
-type passkeyRegisterOptions struct {
-	Challenge string
-	RPID      string
-	UserID    string
-	UserName  string
-}
+var passkeys webauthn.Ceremonies
 
-func (o *passkeyRegisterOptions) IsNil() bool { return o == nil }
-func (o *passkeyRegisterOptions) DecodeFields(r model.FieldReader) {
-	o.Challenge, _ = r.String("challenge")
-	o.RPID, _ = r.String("rpId")
-	o.UserID, _ = r.String("userId")
-	o.UserName, _ = r.String("userName")
-}
-
-type passkeyVerifyOptions struct {
-	Challenge        string
-	RPID             string
-	AllowCredentials []string
-}
-
-func (o *passkeyVerifyOptions) IsNil() bool { return o == nil }
-func (o *passkeyVerifyOptions) DecodeFields(r model.FieldReader) {
-	o.Challenge, _ = r.String("challenge")
-	o.RPID, _ = r.String("rpId")
-	if arr, ok := r.Array("allowCredentials"); ok {
-		n := arr.Len()
-		o.AllowCredentials = make([]string, n)
-		for i := 0; i < n; i++ {
-			o.AllowCredentials[i] = arr.String(i)
-		}
-	}
+// SetPasskeys wires the browser's WebAuthn ceremonies implementation.
+func SetPasskeys(c webauthn.Ceremonies) {
+	passkeys = c
 }
 
 // ShowEnrollment renders the passkey enrollment view.
@@ -86,7 +58,7 @@ func Enroll(reload func()) {
 		err  error
 	}
 	ch := make(chan fetchRes, 1)
-	fetch.Post(passkey.PathRegisterOptions).Send(func(resp *fetch.Response, err error) {
+	fetch.Post(wire.PathRegisterOptions).Send(func(resp *fetch.Response, err error) {
 		ch <- fetchRes{resp, err}
 	})
 	res := <-ch
@@ -95,17 +67,6 @@ func Enroll(reload func()) {
 		return
 	}
 	if res.resp.Status == 401 {
-		authHdr := res.resp.GetHeader("WWW-Authenticate")
-		if authHdr == "" {
-			authHdr = res.resp.GetHeader("www-authenticate")
-		}
-		if authHdr == passkey.ChallengeRecentLogin {
-			ShowStatus("Inicia sesión de nuevo para registrar tu passkey.")
-			if ref, ok := dom.Get("login"); ok {
-				ref.SetAttr("style", "")
-			}
-			return
-		}
 		ShowStatus("No autorizado para registrar passkey.")
 		return
 	}
@@ -114,7 +75,7 @@ func Enroll(reload func()) {
 		return
 	}
 
-	var opts passkeyRegisterOptions
+	var opts wire.RegisterOptions
 	if err := json.Decode(res.resp.Body(), &opts); err != nil {
 		ShowStatus("Respuesta ilegible del servidor.")
 		return
@@ -123,7 +84,11 @@ func Enroll(reload func()) {
 	chalBytes, _ := base64.URLDecode(opts.Challenge)
 	uidBytes, _ := base64.URLDecode(opts.UserID)
 
-	cred, err := webauthn.Create(webauthn.CreateOptions{
+	if passkeys == nil {
+		ShowStatus("El registro de passkey no está disponible.")
+		return
+	}
+	cred, err := passkeys.Create(webauthn.CreateOptions{
 		RPID:             opts.RPID,
 		RPName:           "iam",
 		UserID:           uidBytes,
@@ -139,7 +104,7 @@ func Enroll(reload func()) {
 	}
 
 	chReg := make(chan fetchRes, 1)
-	fetch.Post(passkey.PathRegister).Body([]byte(cred.RawResponse)).Send(func(resp *fetch.Response, err error) {
+	fetch.Post(wire.PathRegister).Body([]byte(cred.RawResponse)).Send(func(resp *fetch.Response, err error) {
 		chReg <- fetchRes{resp, err}
 	})
 	resReg := <-chReg
@@ -158,7 +123,7 @@ func Verify(reload func()) {
 		err  error
 	}
 	ch := make(chan fetchRes, 1)
-	fetch.Post(passkey.PathVerifyOptions).Send(func(resp *fetch.Response, err error) {
+	fetch.Post(wire.PathVerifyOptions).Send(func(resp *fetch.Response, err error) {
 		ch <- fetchRes{resp, err}
 	})
 	res := <-ch
@@ -171,7 +136,7 @@ func Verify(reload func()) {
 		return
 	}
 
-	var opts passkeyVerifyOptions
+	var opts wire.VerifyOptions
 	if err := json.Decode(res.resp.Body(), &opts); err != nil {
 		ShowStatus("Respuesta ilegible del servidor.")
 		return
@@ -184,7 +149,11 @@ func Verify(reload func()) {
 		allowCreds = append(allowCreds, b)
 	}
 
-	assertion, err := webauthn.Get(webauthn.GetOptions{
+	if passkeys == nil {
+		ShowStatus("La verificación de passkey no está disponible.")
+		return
+	}
+	assertion, err := passkeys.Get(webauthn.GetOptions{
 		RPID:             opts.RPID,
 		Challenge:        chalBytes,
 		AllowCredentials: allowCreds,
@@ -196,7 +165,7 @@ func Verify(reload func()) {
 	}
 
 	chVer := make(chan fetchRes, 1)
-	fetch.Post(passkey.PathVerify).Body([]byte(assertion.RawResponse)).Send(func(resp *fetch.Response, err error) {
+	fetch.Post(wire.PathVerify).Body([]byte(assertion.RawResponse)).Send(func(resp *fetch.Response, err error) {
 		chVer <- fetchRes{resp, err}
 	})
 	resVer := <-chVer

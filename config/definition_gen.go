@@ -4,7 +4,6 @@ package config
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/time"
 )
 
@@ -68,22 +67,5 @@ var Project_ = struct {
 	ClientPublicKey: "client_public_key",
 	CreatedAt: "created_at",
 	Active: "active",
-}
-
-func ReadOneProject(qb *orm.QB, model *Project) (*Project, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllProject(qb *orm.QB) (ProjectList, error) {
-	var results ProjectList
-	err := qb.ReadAll(
-		func() model.Model { return &Project{} },
-		func(m model.Model) { results = append(results, m.(*Project)) },
-	)
-	return results, err
 }
 

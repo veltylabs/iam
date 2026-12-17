@@ -125,8 +125,9 @@ func issueSSO(t *testing.T, b *appbackend.Backend, userID string) backend.Cookie
 	return c
 }
 
-func issueStepUp(t *testing.T, b *appbackend.Backend, userID string) backend.Cookie {
+func issueStepUp(t *testing.T, b *appbackend.Backend, userID string) []backend.Cookie {
 	t.Helper()
+	sso := issueSSO(t, b, userID)
 	ctx := &mock.Context{}
 	if err := b.Auth.IssueStepUpSession(ctx, userID); err != nil {
 		t.Fatalf("IssueStepUpSession: %v", err)
@@ -138,7 +139,13 @@ func issueStepUp(t *testing.T, b *appbackend.Backend, userID string) backend.Coo
 	if !ok {
 		t.Fatalf("cookie %s not set on context", appbackend.CookieAdmin)
 	}
-	return c
+	return []backend.Cookie{sso, c}
+}
+
+func setCookies(ctx *mock.Context, cookies []backend.Cookie) {
+	for _, c := range cookies {
+		ctx.SetCookie(c)
+	}
 }
 
 // adminCtx devuelve un mock.Context con la sesión ya emitida para email y
@@ -154,8 +161,7 @@ func adminCtx(t *testing.T, b *appbackend.Backend, email string) *mock.Context {
 		}
 	}
 	ctx := &mock.Context{}
-	c := issueStepUp(t, b, u.Id)
-	ctx.SetCookie(c)
+	setCookies(ctx, issueStepUp(t, b, u.Id))
 	ctx.SetUserID(u.Id)
 	ctx.SetAssurance(model.AssuranceMultiFactor)
 	ctx.SetHeader("Sec-Fetch-Site", "same-origin")
@@ -174,8 +180,7 @@ func crossSiteCtx(t *testing.T, b *appbackend.Backend, email string) *mock.Conte
 		}
 	}
 	ctx := &mock.Context{}
-	c := issueStepUp(t, b, u.Id)
-	ctx.SetCookie(c)
+	setCookies(ctx, issueStepUp(t, b, u.Id))
 	ctx.SetUserID(u.Id)
 	ctx.SetAssurance(model.AssuranceMultiFactor)
 	ctx.SetHeader("Sec-Fetch-Site", "cross-site")

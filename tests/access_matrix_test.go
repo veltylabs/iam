@@ -90,10 +90,10 @@ func TestT3_NonAdminStepUp403(t *testing.T) {
 	if err != nil {
 		t.Fatalf("CreateUser: %v", err)
 	}
-	c := issueStepUp(t, b, nonAdmin.Id)
+	cookies := issueStepUp(t, b, nonAdmin.Id)
 	checkReq := func(method, path string, want int) {
 		ctx := &mock.Context{InMethod: method, InPath: path}
-		ctx.SetCookie(c)
+		setCookies(ctx, cookies)
 		r.Invoke(method, path, ctx)
 		if ctx.Status != want {
 			t.Errorf("T3 non-admin %s %s: got %d, want %d", method, path, ctx.Status, want)
@@ -112,10 +112,10 @@ func TestT4_AdminStepUp200(t *testing.T) {
 		adminU, _ = b.Auth.CreateUser("admin@example.com", "Admin", "")
 		_ = b.RBAC.AssignRole(appbackend.IAMProjectID, adminU.Id, appbackend.RoleIAMAdminID)
 	}
-	c := issueStepUp(t, b, adminU.Id)
+	cookies := issueStepUp(t, b, adminU.Id)
 	checkReq := func(method, path string, want int) {
 		ctx := &mock.Context{InMethod: method, InPath: path}
-		ctx.SetCookie(c)
+		setCookies(ctx, cookies)
 		r.Invoke(method, path, ctx)
 		if ctx.Status != want {
 			t.Errorf("T4 admin %s %s: got %d, want %d", method, path, ctx.Status, want)
@@ -296,6 +296,8 @@ func TestInventory_PublicRoutes(t *testing.T) {
 		"POST /logout",
 		"GET /oauth/google",
 		"GET /oauth/callback/google",
+		"POST /passkey/register/options",
+		"POST /passkey/register",
 		"POST /passkey/verify/options",
 		"POST /passkey/verify",
 	)
@@ -349,7 +351,7 @@ func TestAdminMe(t *testing.T) {
 	// 4. Step-up admin -> 200, MultiFactor=true
 	stepUpAdmin := issueStepUp(t, b, adminU.Id)
 	ctxStepUp := &mock.Context{InMethod: "GET", InPath: config.PathAdminMe}
-	ctxStepUp.SetCookie(stepUpAdmin)
+	setCookies(ctxStepUp, stepUpAdmin)
 	r.Invoke("GET", config.PathAdminMe, ctxStepUp)
 	if ctxStepUp.Status != 200 {
 		t.Fatalf("me step-up: got %d, want 200", ctxStepUp.Status)
@@ -509,10 +511,10 @@ func TestCSRFDefenseInDepth(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c := issueStepUp(t, b, adminU.Id)
+	cookies := issueStepUp(t, b, adminU.Id)
 
 	ctx := &mock.Context{InMethod: "POST", InPath: config.PathAdminProjects}
-	ctx.SetCookie(c)
+	setCookies(ctx, cookies)
 	ctx.SetHeader("Sec-Fetch-Site", "same-site")
 	ctx.SetHeader("Origin", "https://sibling.velty.cl")
 	var body []byte

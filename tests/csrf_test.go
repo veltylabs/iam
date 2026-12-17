@@ -92,7 +92,7 @@ func TestAdminGetsDoNotRequireOrigin(t *testing.T) {
 	if err != nil {
 		u, _ = b.Auth.CreateUser("admin@example.com", "Admin", "")
 	}
-	c := issueStepUp(t, b, u.Id)
+	cookies := issueStepUp(t, b, u.Id)
 
 	gets := []string{
 		config.PathAdminMe,
@@ -101,7 +101,7 @@ func TestAdminGetsDoNotRequireOrigin(t *testing.T) {
 	for _, path := range gets {
 		// Sin ninguna cabecera de origen: los GET no la exigen.
 		ctx := &mock.Context{InMethod: "GET", InPath: path}
-		ctx.SetCookie(c)
+		setCookies(ctx, cookies)
 		r.Invoke("GET", path, ctx)
 		if ctx.Status != 200 {
 			t.Errorf("GET %s without origin signals: got %d, want 200", path, ctx.Status)
