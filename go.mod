@@ -7,25 +7,25 @@ require (
 	webtyp.com/auth v0.0.246
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
-	webtyp.com/components v0.8.103
+	webtyp.com/components v0.8.104
 	webtyp.com/crud v0.0.55
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.44
 	webtyp.com/ddl v0.0.68
 	webtyp.com/deploy v0.2.120
-	webtyp.com/dom v0.13.47
+	webtyp.com/dom v0.13.48
 	webtyp.com/env v0.1.7
 	webtyp.com/events v0.1.23
 	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
-	webtyp.com/form v0.4.100
+	webtyp.com/form v0.4.101
 	webtyp.com/github v0.0.7
 	webtyp.com/goflare v0.5.163
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.55
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.201
+	webtyp.com/layout v0.3.203
 	webtyp.com/model v0.2.37
 	webtyp.com/orm v0.12.78
 	webtyp.com/rbac v0.0.91
@@ -40,7 +40,7 @@ require (
 	webtyp.com/user v0.3.36
 	webtyp.com/webauthn v0.1.35
 	webtyp.com/widget v0.6.61
-	webtyp.com/widgetstyle v0.0.11
+	webtyp.com/widgetstyle v0.0.12
 )
 
 require (
@@ -82,7 +82,7 @@ require (
 	webtyp.com/ghaction v0.1.2 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
-	webtyp.com/icons v0.0.62 // indirect
+	webtyp.com/icons v0.0.63 // indirect
 	webtyp.com/image v0.1.35 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/js v0.1.13 // indirect
@@ -94,6 +94,7 @@ require (
 	webtyp.com/palette v0.0.52 // indirect
 	webtyp.com/preferences v0.0.35 // indirect
 	webtyp.com/pwa v0.2.67 // indirect
+	webtyp.com/rpc v0.2.64 // indirect
 	webtyp.com/sitec v0.2.147 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.16 // indirect
