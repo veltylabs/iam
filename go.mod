@@ -3,8 +3,8 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.111
-	webtyp.com/auth v0.0.244
+	webtyp.com/access v0.0.112
+	webtyp.com/auth v0.0.245
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
 	webtyp.com/components v0.8.103
@@ -20,18 +20,18 @@ require (
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.95
 	webtyp.com/github v0.0.7
-	webtyp.com/goflare v0.5.161
-	webtyp.com/html v0.0.41
+	webtyp.com/goflare v0.5.162
+	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.55
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.198
+	webtyp.com/layout v0.3.199
 	webtyp.com/model v0.2.37
 	webtyp.com/orm v0.12.78
 	webtyp.com/rbac v0.0.91
 	webtyp.com/router v0.5.28
 	webtyp.com/securityevent v0.0.12
-	webtyp.com/server v0.2.162
+	webtyp.com/server v0.2.163
 	webtyp.com/sqlt v0.0.35
 	webtyp.com/storage v0.2.16
 	webtyp.com/svg v0.3.56
@@ -93,8 +93,8 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/palette v0.0.52 // indirect
 	webtyp.com/preferences v0.0.35 // indirect
-	webtyp.com/pwa v0.2.66 // indirect
-	webtyp.com/sitec v0.2.145 // indirect
+	webtyp.com/pwa v0.2.67 // indirect
+	webtyp.com/sitec v0.2.146 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.16 // indirect
 	webtyp.com/view v0.6.136 // indirect
