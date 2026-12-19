@@ -86,7 +86,7 @@ require (
 	webtyp.com/image v0.1.36 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/js v0.1.14 // indirect
-	webtyp.com/jsvalue v0.1.23 // indirect
+	webtyp.com/jsvalue v0.1.29 // indirect
 	webtyp.com/keyring v0.2.13 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
