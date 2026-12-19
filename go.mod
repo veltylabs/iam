@@ -18,7 +18,7 @@ require (
 	webtyp.com/events v0.1.23
 	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
-	webtyp.com/form v0.4.102
+	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.7
 	webtyp.com/goflare v0.5.165
 	webtyp.com/html v0.0.42
@@ -83,7 +83,7 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.63 // indirect
-	webtyp.com/image v0.1.36 // indirect
+	webtyp.com/image v0.1.37 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
