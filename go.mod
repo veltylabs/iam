@@ -3,7 +3,7 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.113
+	webtyp.com/access v0.0.114
 	webtyp.com/auth v0.0.246
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
@@ -14,16 +14,16 @@ require (
 	webtyp.com/ddl v0.0.68
 	webtyp.com/deploy v0.2.120
 	webtyp.com/dom v0.13.48
-	webtyp.com/env v0.1.7
+	webtyp.com/env v0.1.8
 	webtyp.com/events v0.1.23
 	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
-	webtyp.com/form v0.4.101
+	webtyp.com/form v0.4.102
 	webtyp.com/github v0.0.7
-	webtyp.com/goflare v0.5.164
+	webtyp.com/goflare v0.5.165
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
-	webtyp.com/jwt v0.1.55
+	webtyp.com/jwt v0.1.56
 	webtyp.com/lang v0.1.25
 	webtyp.com/layout v0.3.203
 	webtyp.com/model v0.2.37
@@ -31,7 +31,7 @@ require (
 	webtyp.com/rbac v0.0.91
 	webtyp.com/router v0.5.28
 	webtyp.com/securityevent v0.0.12
-	webtyp.com/server v0.2.163
+	webtyp.com/server v0.2.164
 	webtyp.com/sqlt v0.0.35
 	webtyp.com/storage v0.2.16
 	webtyp.com/svg v0.3.56
@@ -63,7 +63,7 @@ require (
 	golang.org/x/tools v0.52.0 // indirect
 	howett.net/plist v1.0.1 // indirect
 	webtyp.com/artifacts v0.1.20 // indirect
-	webtyp.com/await v0.1.2 // indirect
+	webtyp.com/await v0.1.3 // indirect
 	webtyp.com/backoff v0.2.5 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
@@ -72,7 +72,7 @@ require (
 	webtyp.com/country v0.0.6 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.18 // indirect
-	webtyp.com/device v0.1.4 // indirect
+	webtyp.com/device v0.1.5 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
@@ -83,20 +83,20 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.63 // indirect
-	webtyp.com/image v0.1.35 // indirect
+	webtyp.com/image v0.1.36 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/js v0.1.14 // indirect
 	webtyp.com/jsvalue v0.1.23 // indirect
-	webtyp.com/keyring v0.2.12 // indirect
+	webtyp.com/keyring v0.2.13 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/palette v0.0.52 // indirect
 	webtyp.com/preferences v0.0.35 // indirect
-	webtyp.com/pwa v0.2.67 // indirect
+	webtyp.com/pwa v0.2.68 // indirect
 	webtyp.com/rpc v0.2.64 // indirect
-	webtyp.com/sitec v0.2.148 // indirect
+	webtyp.com/sitec v0.2.149 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
-	webtyp.com/update v0.0.16 // indirect
+	webtyp.com/update v0.0.17 // indirect
 	webtyp.com/view v0.6.136 // indirect
 )
