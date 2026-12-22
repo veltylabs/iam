@@ -20,7 +20,7 @@ require (
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.7
-	webtyp.com/goflare v0.5.170
+	webtyp.com/goflare v0.5.171
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.56
@@ -31,7 +31,7 @@ require (
 	webtyp.com/rbac v0.0.92
 	webtyp.com/router v0.5.29
 	webtyp.com/securityevent v0.0.13
-	webtyp.com/server v0.2.168
+	webtyp.com/server v0.2.169
 	webtyp.com/sqlt v0.0.35
 	webtyp.com/storage v0.2.16
 	webtyp.com/svg v0.3.56
@@ -93,9 +93,9 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/palette v0.0.53 // indirect
 	webtyp.com/preferences v0.0.35 // indirect
-	webtyp.com/pwa v0.2.69 // indirect
+	webtyp.com/pwa v0.2.70 // indirect
 	webtyp.com/rpc v0.2.65 // indirect
-	webtyp.com/sitec v0.2.154 // indirect
+	webtyp.com/sitec v0.2.155 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.17 // indirect
 	webtyp.com/view v0.6.137 // indirect
