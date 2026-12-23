@@ -10,32 +10,32 @@ require (
 	webtyp.com/components v0.8.108
 	webtyp.com/crud v0.0.59
 	webtyp.com/crypto v0.0.34
-	webtyp.com/css v0.4.44
+	webtyp.com/css v0.4.46
 	webtyp.com/ddl v0.0.69
-	webtyp.com/deploy v0.2.120
+	webtyp.com/deploy v0.2.124
 	webtyp.com/dom v0.13.48
-	webtyp.com/env v0.1.11
+	webtyp.com/env v0.1.12
 	webtyp.com/events v0.1.24
-	webtyp.com/fetch v0.1.34
+	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.7
-	webtyp.com/goflare v0.5.177
+	webtyp.com/goflare v0.5.179
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.58
-	webtyp.com/lang v0.1.25
+	webtyp.com/lang v0.1.27
 	webtyp.com/layout v0.3.203
 	webtyp.com/model v0.2.38
 	webtyp.com/orm v0.12.82
 	webtyp.com/rbac v0.0.95
-	webtyp.com/router v0.5.30
-	webtyp.com/securityevent v0.0.14
-	webtyp.com/server v0.2.175
+	webtyp.com/router v0.5.31
+	webtyp.com/securityevent v0.0.15
+	webtyp.com/server v0.2.176
 	webtyp.com/sqlt v0.0.36
 	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
-	webtyp.com/time v0.6.9
+	webtyp.com/time v0.6.10
 	webtyp.com/unixid v0.3.8
 	webtyp.com/user v0.3.37
 	webtyp.com/webauthn v0.1.36
@@ -64,15 +64,15 @@ require (
 	howett.net/plist v1.0.1 // indirect
 	webtyp.com/artifacts v0.1.20 // indirect
 	webtyp.com/await v0.1.3 // indirect
-	webtyp.com/backoff v0.2.6 // indirect
+	webtyp.com/backoff v0.2.7 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/color v0.1.21 // indirect
+	webtyp.com/color v0.1.22 // indirect
 	webtyp.com/context v0.0.25 // indirect
-	webtyp.com/country v0.0.6 // indirect
+	webtyp.com/country v0.0.7 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.20 // indirect
-	webtyp.com/device v0.1.6 // indirect
+	webtyp.com/device v0.1.7 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
@@ -83,20 +83,20 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.66 // indirect
-	webtyp.com/image v0.1.38 // indirect
+	webtyp.com/image v0.1.39 // indirect
 	webtyp.com/input v0.2.20 // indirect
-	webtyp.com/js v0.1.14 // indirect
+	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
-	webtyp.com/keyring v0.2.16 // indirect
+	webtyp.com/keyring v0.2.17 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/palette v0.0.56 // indirect
 	webtyp.com/preferences v0.0.39 // indirect
-	webtyp.com/pwa v0.2.72 // indirect
+	webtyp.com/pwa v0.2.73 // indirect
 	webtyp.com/rpc v0.2.68 // indirect
-	webtyp.com/sitec v0.2.162 // indirect
+	webtyp.com/sitec v0.2.163 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
-	webtyp.com/update v0.0.17 // indirect
+	webtyp.com/update v0.0.18 // indirect
 	webtyp.com/view v0.6.138 // indirect
 )
