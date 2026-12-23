@@ -3,41 +3,41 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.119
+	webtyp.com/access v0.0.120
 	webtyp.com/auth v0.0.246
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
 	webtyp.com/components v0.8.108
-	webtyp.com/crud v0.0.57
+	webtyp.com/crud v0.0.58
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.44
-	webtyp.com/ddl v0.0.68
+	webtyp.com/ddl v0.0.69
 	webtyp.com/deploy v0.2.120
 	webtyp.com/dom v0.13.48
 	webtyp.com/env v0.1.10
-	webtyp.com/events v0.1.23
+	webtyp.com/events v0.1.24
 	webtyp.com/fetch v0.1.34
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.7
-	webtyp.com/goflare v0.5.174
+	webtyp.com/goflare v0.5.175
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
-	webtyp.com/jwt v0.1.56
+	webtyp.com/jwt v0.1.58
 	webtyp.com/lang v0.1.25
 	webtyp.com/layout v0.3.203
-	webtyp.com/model v0.2.37
-	webtyp.com/orm v0.12.80
-	webtyp.com/rbac v0.0.93
-	webtyp.com/router v0.5.29
-	webtyp.com/securityevent v0.0.13
-	webtyp.com/server v0.2.172
-	webtyp.com/sqlt v0.0.35
-	webtyp.com/storage v0.2.16
+	webtyp.com/model v0.2.38
+	webtyp.com/orm v0.12.81
+	webtyp.com/rbac v0.0.94
+	webtyp.com/router v0.5.30
+	webtyp.com/securityevent v0.0.14
+	webtyp.com/server v0.2.173
+	webtyp.com/sqlt v0.0.36
+	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
 	webtyp.com/time v0.6.9
 	webtyp.com/unixid v0.3.8
-	webtyp.com/user v0.3.36
+	webtyp.com/user v0.3.37
 	webtyp.com/webauthn v0.1.36
 	webtyp.com/widget v0.6.61
 	webtyp.com/widgetstyle v0.0.13
@@ -67,7 +67,7 @@ require (
 	webtyp.com/backoff v0.2.6 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/color v0.1.20 // indirect
+	webtyp.com/color v0.1.21 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.6 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
@@ -91,11 +91,11 @@ require (
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/palette v0.0.54 // indirect
-	webtyp.com/preferences v0.0.37 // indirect
+	webtyp.com/palette v0.0.55 // indirect
+	webtyp.com/preferences v0.0.38 // indirect
 	webtyp.com/pwa v0.2.72 // indirect
-	webtyp.com/rpc v0.2.66 // indirect
-	webtyp.com/sitec v0.2.158 // indirect
+	webtyp.com/rpc v0.2.67 // indirect
+	webtyp.com/sitec v0.2.159 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.17 // indirect
 	webtyp.com/view v0.6.138 // indirect
