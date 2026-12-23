@@ -3,12 +3,12 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.122
+	webtyp.com/access v0.0.123
 	webtyp.com/auth v0.0.246
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
-	webtyp.com/components v0.8.108
-	webtyp.com/crud v0.0.59
+	webtyp.com/components v0.8.109
+	webtyp.com/crud v0.0.60
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.46
 	webtyp.com/ddl v0.0.69
@@ -19,16 +19,16 @@ require (
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
-	webtyp.com/github v0.0.7
-	webtyp.com/goflare v0.5.179
+	webtyp.com/github v0.0.8
+	webtyp.com/goflare v0.5.178
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
-	webtyp.com/jwt v0.1.58
+	webtyp.com/jwt v0.1.59
 	webtyp.com/lang v0.1.27
-	webtyp.com/layout v0.3.203
+	webtyp.com/layout v0.3.206
 	webtyp.com/model v0.2.38
-	webtyp.com/orm v0.12.82
-	webtyp.com/rbac v0.0.95
+	webtyp.com/orm v0.12.83
+	webtyp.com/rbac v0.0.96
 	webtyp.com/router v0.5.31
 	webtyp.com/securityevent v0.0.15
 	webtyp.com/server v0.2.176
@@ -36,11 +36,11 @@ require (
 	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
 	webtyp.com/time v0.6.10
-	webtyp.com/unixid v0.3.8
+	webtyp.com/unixid v0.3.9
 	webtyp.com/user v0.3.37
 	webtyp.com/webauthn v0.1.36
 	webtyp.com/widget v0.6.61
-	webtyp.com/widgetstyle v0.0.13
+	webtyp.com/widgetstyle v0.0.14
 )
 
 require (
@@ -82,7 +82,7 @@ require (
 	webtyp.com/ghaction v0.1.2 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
-	webtyp.com/icons v0.0.66 // indirect
+	webtyp.com/icons v0.0.68 // indirect
 	webtyp.com/image v0.1.39 // indirect
 	webtyp.com/input v0.2.20 // indirect
 	webtyp.com/js v0.1.15 // indirect
@@ -91,12 +91,12 @@ require (
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.11 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/palette v0.0.56 // indirect
-	webtyp.com/preferences v0.0.39 // indirect
+	webtyp.com/palette v0.0.57 // indirect
+	webtyp.com/preferences v0.0.40 // indirect
 	webtyp.com/pwa v0.2.73 // indirect
-	webtyp.com/rpc v0.2.68 // indirect
+	webtyp.com/rpc v0.2.69 // indirect
 	webtyp.com/sitec v0.2.163 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.18 // indirect
-	webtyp.com/view v0.6.138 // indirect
+	webtyp.com/view v0.6.140 // indirect
 )
