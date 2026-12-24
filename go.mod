@@ -3,8 +3,8 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.123
-	webtyp.com/auth v0.0.246
+	webtyp.com/access v0.0.124
+	webtyp.com/auth v0.0.255
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
 	webtyp.com/components v0.8.109
@@ -14,13 +14,13 @@ require (
 	webtyp.com/ddl v0.0.69
 	webtyp.com/deploy v0.2.124
 	webtyp.com/dom v0.13.48
-	webtyp.com/env v0.1.12
+	webtyp.com/env v0.1.13
 	webtyp.com/events v0.1.24
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.8
-	webtyp.com/goflare v0.5.181
+	webtyp.com/goflare v0.5.182
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.59
@@ -31,7 +31,7 @@ require (
 	webtyp.com/rbac v0.0.96
 	webtyp.com/router v0.5.31
 	webtyp.com/securityevent v0.0.15
-	webtyp.com/server v0.2.176
+	webtyp.com/server v0.2.177
 	webtyp.com/sqlt v0.0.36
 	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
