@@ -20,12 +20,12 @@ require (
 	webtyp.com/fmt v1.0.6
 	webtyp.com/form v0.4.106
 	webtyp.com/github v0.0.12
-	webtyp.com/goflare v0.5.200
+	webtyp.com/goflare v0.5.201
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.59
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.3.214
+	webtyp.com/layout v0.3.215
 	webtyp.com/model v0.2.39
 	webtyp.com/orm v0.12.87
 	webtyp.com/rbac v0.0.100
@@ -72,7 +72,7 @@ require (
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
-	webtyp.com/definitioncheck v0.0.20 // indirect
+	webtyp.com/definitioncheck v0.0.21 // indirect
 	webtyp.com/device v0.1.7 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/escape v0.1.2 // indirect
