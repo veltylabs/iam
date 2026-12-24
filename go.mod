@@ -20,12 +20,12 @@ require (
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.10
-	webtyp.com/goflare v0.5.193
+	webtyp.com/goflare v0.5.194
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.59
 	webtyp.com/lang v0.1.29
-	webtyp.com/layout v0.3.208
+	webtyp.com/layout v0.3.209
 	webtyp.com/model v0.2.38
 	webtyp.com/orm v0.12.85
 	webtyp.com/rbac v0.0.98
