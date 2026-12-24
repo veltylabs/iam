@@ -20,7 +20,7 @@ require (
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.8
-	webtyp.com/goflare v0.5.182
+	webtyp.com/goflare v0.5.183
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.59
