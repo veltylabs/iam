@@ -3,35 +3,35 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.127
+	webtyp.com/access v0.0.128
 	webtyp.com/auth v0.0.257
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
-	webtyp.com/components v0.8.109
-	webtyp.com/crud v0.0.63
+	webtyp.com/components v0.8.110
+	webtyp.com/crud v0.0.65
 	webtyp.com/crypto v0.0.34
-	webtyp.com/css v0.4.50
+	webtyp.com/css v0.4.51
 	webtyp.com/ddl v0.0.69
-	webtyp.com/deploy v0.2.127
+	webtyp.com/deploy v0.2.128
 	webtyp.com/dom v0.13.48
 	webtyp.com/env v0.1.13
 	webtyp.com/events v0.1.24
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.6
-	webtyp.com/form v0.4.103
-	webtyp.com/github v0.0.11
-	webtyp.com/goflare v0.5.196
+	webtyp.com/form v0.4.105
+	webtyp.com/github v0.0.12
+	webtyp.com/goflare v0.5.199
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.59
-	webtyp.com/lang v0.1.29
-	webtyp.com/layout v0.3.209
-	webtyp.com/model v0.2.38
-	webtyp.com/orm v0.12.86
-	webtyp.com/rbac v0.0.99
+	webtyp.com/lang v0.1.30
+	webtyp.com/layout v0.3.213
+	webtyp.com/model v0.2.39
+	webtyp.com/orm v0.12.87
+	webtyp.com/rbac v0.0.100
 	webtyp.com/router v0.5.31
 	webtyp.com/securityevent v0.0.15
-	webtyp.com/server v0.2.179
+	webtyp.com/server v0.2.180
 	webtyp.com/sqlt v0.0.36
 	webtyp.com/storage v0.2.17
 	webtyp.com/svg v0.3.56
@@ -40,7 +40,7 @@ require (
 	webtyp.com/user v0.3.37
 	webtyp.com/webauthn v0.1.36
 	webtyp.com/widget v0.6.61
-	webtyp.com/widgetstyle v0.0.14
+	webtyp.com/widgetstyle v0.0.16
 )
 
 require (
@@ -67,10 +67,10 @@ require (
 	webtyp.com/backoff v0.2.7 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/cloudflareapi v0.0.2 // indirect
-	webtyp.com/color v0.1.25 // indirect
+	webtyp.com/cloudflareapi v0.0.3 // indirect
+	webtyp.com/color v0.1.26 // indirect
 	webtyp.com/context v0.0.25 // indirect
-	webtyp.com/country v0.0.9 // indirect
+	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.20 // indirect
 	webtyp.com/device v0.1.7 // indirect
@@ -85,19 +85,19 @@ require (
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.68 // indirect
 	webtyp.com/image v0.1.40 // indirect
-	webtyp.com/input v0.2.23 // indirect
+	webtyp.com/input v0.2.24 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
 	webtyp.com/keyring v0.2.17 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.12 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/palette v0.0.60 // indirect
-	webtyp.com/preferences v0.0.43 // indirect
-	webtyp.com/pwa v0.2.75 // indirect
-	webtyp.com/rpc v0.2.72 // indirect
-	webtyp.com/sitec v0.2.167 // indirect
+	webtyp.com/palette v0.0.61 // indirect
+	webtyp.com/preferences v0.0.44 // indirect
+	webtyp.com/pwa v0.2.76 // indirect
+	webtyp.com/rpc v0.2.73 // indirect
+	webtyp.com/sitec v0.2.168 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.20 // indirect
-	webtyp.com/view v0.6.143 // indirect
+	webtyp.com/view v0.6.145 // indirect
 )
