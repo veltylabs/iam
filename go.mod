@@ -12,15 +12,15 @@ require (
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.50
 	webtyp.com/ddl v0.0.69
-	webtyp.com/deploy v0.2.126
+	webtyp.com/deploy v0.2.127
 	webtyp.com/dom v0.13.48
 	webtyp.com/env v0.1.13
 	webtyp.com/events v0.1.24
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.6
 	webtyp.com/form v0.4.103
-	webtyp.com/github v0.0.10
-	webtyp.com/goflare v0.5.195
+	webtyp.com/github v0.0.11
+	webtyp.com/goflare v0.5.196
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.59
@@ -67,6 +67,7 @@ require (
 	webtyp.com/backoff v0.2.7 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
+	webtyp.com/cloudflareapi v0.0.2 // indirect
 	webtyp.com/color v0.1.25 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.9 // indirect
@@ -95,7 +96,7 @@ require (
 	webtyp.com/preferences v0.0.43 // indirect
 	webtyp.com/pwa v0.2.75 // indirect
 	webtyp.com/rpc v0.2.72 // indirect
-	webtyp.com/sitec v0.2.166 // indirect
+	webtyp.com/sitec v0.2.167 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.20 // indirect
 	webtyp.com/view v0.6.143 // indirect
