@@ -20,7 +20,7 @@ require (
 	webtyp.com/fmt v1.0.5
 	webtyp.com/form v0.4.103
 	webtyp.com/github v0.0.8
-	webtyp.com/goflare v0.5.185
+	webtyp.com/goflare v0.5.187
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.59
@@ -97,6 +97,6 @@ require (
 	webtyp.com/rpc v0.2.69 // indirect
 	webtyp.com/sitec v0.2.163 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
-	webtyp.com/update v0.0.19 // indirect
+	webtyp.com/update v0.0.20 // indirect
 	webtyp.com/view v0.6.140 // indirect
 )
