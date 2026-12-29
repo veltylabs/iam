@@ -3,41 +3,41 @@ module github.com/veltylabs/iam
 go 1.27.4
 
 require (
-	webtyp.com/access v0.0.129
+	webtyp.com/access v0.0.130
 	webtyp.com/auth v0.0.257
 	webtyp.com/base64 v0.0.6
 	webtyp.com/cloudflare v0.0.109
-	webtyp.com/components v0.8.111
-	webtyp.com/crud v0.0.65
+	webtyp.com/components v0.9.0
+	webtyp.com/crud v0.1.1
 	webtyp.com/crypto v0.0.34
-	webtyp.com/css v0.4.52
-	webtyp.com/ddl v0.0.69
-	webtyp.com/deploy v0.2.128
+	webtyp.com/css v0.4.53
+	webtyp.com/ddl v0.0.70
+	webtyp.com/deploy v0.3.0
 	webtyp.com/dom v0.13.48
 	webtyp.com/env v0.1.13
-	webtyp.com/events v0.1.24
+	webtyp.com/events v0.1.25
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.6
-	webtyp.com/form v0.4.107
+	webtyp.com/form v0.4.108
 	webtyp.com/github v0.0.12
-	webtyp.com/goflare v0.5.203
+	webtyp.com/goflare v0.6.1
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
-	webtyp.com/jwt v0.1.59
+	webtyp.com/jwt v0.1.60
 	webtyp.com/lang v0.1.30
-	webtyp.com/layout v0.3.215
-	webtyp.com/model v0.2.39
-	webtyp.com/orm v0.12.87
-	webtyp.com/rbac v0.0.100
-	webtyp.com/router v0.5.31
-	webtyp.com/securityevent v0.0.15
-	webtyp.com/server v0.2.181
-	webtyp.com/sqlt v0.0.36
-	webtyp.com/storage v0.2.17
+	webtyp.com/layout v0.4.1
+	webtyp.com/model v0.3.0
+	webtyp.com/orm v0.12.88
+	webtyp.com/rbac v0.0.101
+	webtyp.com/router v0.5.32
+	webtyp.com/securityevent v0.0.16
+	webtyp.com/server v0.2.182
+	webtyp.com/sqlt v0.0.37
+	webtyp.com/storage v0.2.18
 	webtyp.com/svg v0.3.56
 	webtyp.com/time v0.6.10
 	webtyp.com/unixid v0.3.9
-	webtyp.com/user v0.3.37
+	webtyp.com/user v0.3.38
 	webtyp.com/webauthn v0.1.36
 	webtyp.com/widget v0.6.61
 	webtyp.com/widgetstyle v0.0.17
@@ -67,12 +67,12 @@ require (
 	webtyp.com/backoff v0.2.7 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
-	webtyp.com/cloudflareapi v0.0.3 // indirect
-	webtyp.com/color v0.1.26 // indirect
+	webtyp.com/cloudflareapi v0.1.0 // indirect
+	webtyp.com/color v0.1.27 // indirect
 	webtyp.com/context v0.0.25 // indirect
 	webtyp.com/country v0.0.10 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
-	webtyp.com/definitioncheck v0.0.21 // indirect
+	webtyp.com/definitioncheck v0.0.22 // indirect
 	webtyp.com/device v0.1.7 // indirect
 	webtyp.com/document v0.0.7 // indirect
 	webtyp.com/escape v0.1.2 // indirect
@@ -83,21 +83,21 @@ require (
 	webtyp.com/ghaction v0.1.2 // indirect
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
-	webtyp.com/icons v0.0.68 // indirect
+	webtyp.com/icons v0.0.69 // indirect
 	webtyp.com/image v0.1.40 // indirect
-	webtyp.com/input v0.2.24 // indirect
+	webtyp.com/input v0.2.25 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
 	webtyp.com/keyring v0.2.17 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.12 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/palette v0.0.61 // indirect
-	webtyp.com/preferences v0.0.44 // indirect
-	webtyp.com/pwa v0.2.77 // indirect
-	webtyp.com/rpc v0.2.73 // indirect
-	webtyp.com/sitec v0.2.170 // indirect
+	webtyp.com/palette v0.0.62 // indirect
+	webtyp.com/preferences v0.0.45 // indirect
+	webtyp.com/pwa v0.3.0 // indirect
+	webtyp.com/rpc v0.2.74 // indirect
+	webtyp.com/sitec v0.2.171 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.20 // indirect
-	webtyp.com/view v0.6.145 // indirect
+	webtyp.com/view v0.7.1 // indirect
 )
