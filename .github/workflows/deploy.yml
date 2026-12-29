@@ -2,9 +2,9 @@ name: Deploy
 
 on:
   push:
-    branches: [ main ]
+    branches: [ release ]
   pull_request:
-    branches: [ main ]
+    branches: [ release ]
 
 # Evita builds redundantes para el mismo ref: cancela el anterior en la misma
 # rama y deja solo el ultimo (mismo patron que veltylabs/misitio).
@@ -32,8 +32,8 @@ jobs:
       # instala TinyGo desde ese mismo binario —una sola fuente de la version—
       # y corre vet, tests, build, la migracion del esquema y el deploy.
       #
-      # Solo despliega en push a main: en un pull request compila y prueba, que
-      # es justo lo que se quiere revisar antes de mezclar.
+      # Solo despliega en push a release: en un pull request a release compila y
+      # prueba sin desplegar. Los cambios en main no disparan CI/CD.
       - uses: webtyp/goflare@v1
         with:
           worker: iam
@@ -42,4 +42,4 @@ jobs:
           d1-name: velty-iam-db
           test: './tests/...'
           pre-deploy: 'go run ./migrate'
-          deploy: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
+          deploy: ${{ github.ref == 'refs/heads/release' && github.event_name == 'push' }}
