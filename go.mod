@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.132
-	webtyp.com/auth v0.0.266
+	webtyp.com/auth v0.0.267
 	webtyp.com/base64 v0.0.7
 	webtyp.com/cloudflare v0.0.109
 	webtyp.com/components v0.9.7
@@ -14,7 +14,7 @@ require (
 	webtyp.com/ddl v0.0.71
 	webtyp.com/deploy v0.4.1
 	webtyp.com/dom v0.13.50
-	webtyp.com/env v0.1.15
+	webtyp.com/env v0.1.16
 	webtyp.com/events v0.1.25
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.6
@@ -31,14 +31,14 @@ require (
 	webtyp.com/rbac v0.0.103
 	webtyp.com/router v0.5.34
 	webtyp.com/securityevent v0.0.18
-	webtyp.com/server v0.2.187
+	webtyp.com/server v0.2.188
 	webtyp.com/sqlt v0.1.1
 	webtyp.com/storage v0.3.1
 	webtyp.com/svg v0.3.59
 	webtyp.com/time v0.7.2
 	webtyp.com/unixid v0.3.11
 	webtyp.com/user v0.3.38
-	webtyp.com/webauthn v0.1.36
+	webtyp.com/webauthn v0.1.37
 	webtyp.com/widget v0.6.62
 	webtyp.com/widgetstyle v0.0.18
 )
@@ -88,7 +88,7 @@ require (
 	webtyp.com/input v0.2.27 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/jsvalue v0.1.30 // indirect
-	webtyp.com/keyring v0.2.20 // indirect
+	webtyp.com/keyring v0.2.21 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.13 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
@@ -96,7 +96,7 @@ require (
 	webtyp.com/preferences v0.0.49 // indirect
 	webtyp.com/pwa v0.3.6 // indirect
 	webtyp.com/rpc v0.2.76 // indirect
-	webtyp.com/sitec v0.2.179 // indirect
+	webtyp.com/sitec v0.2.180 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.22 // indirect
 	webtyp.com/view v0.7.7 // indirect
