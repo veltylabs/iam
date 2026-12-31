@@ -14,13 +14,13 @@ require (
 	webtyp.com/ddl v0.0.70
 	webtyp.com/deploy v0.4.0
 	webtyp.com/dom v0.13.48
-	webtyp.com/env v0.1.13
+	webtyp.com/env v0.1.14
 	webtyp.com/events v0.1.25
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.6
 	webtyp.com/form v0.4.108
 	webtyp.com/github v0.0.12
-	webtyp.com/goflare v0.6.4
+	webtyp.com/goflare v0.6.5
 	webtyp.com/html v0.0.42
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.60
@@ -63,7 +63,7 @@ require (
 	golang.org/x/tools v0.52.0 // indirect
 	howett.net/plist v1.0.1 // indirect
 	webtyp.com/artifacts v0.1.20 // indirect
-	webtyp.com/await v0.1.3 // indirect
+	webtyp.com/await v0.1.4 // indirect
 	webtyp.com/backoff v0.2.7 // indirect
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
@@ -88,7 +88,7 @@ require (
 	webtyp.com/input v0.2.25 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
-	webtyp.com/keyring v0.2.17 // indirect
+	webtyp.com/keyring v0.2.19 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
 	webtyp.com/modfind v0.0.12 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
