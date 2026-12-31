@@ -25,7 +25,7 @@ require (
 	webtyp.com/json v0.5.40
 	webtyp.com/jwt v0.1.64
 	webtyp.com/lang v0.1.31
-	webtyp.com/layout v0.4.10
+	webtyp.com/layout v0.4.11
 	webtyp.com/model v0.3.2
 	webtyp.com/orm v0.13.3
 	webtyp.com/rbac v0.0.104
