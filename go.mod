@@ -4,11 +4,11 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.130
-	webtyp.com/auth v0.0.257
-	webtyp.com/base64 v0.0.6
+	webtyp.com/auth v0.0.261
+	webtyp.com/base64 v0.0.7
 	webtyp.com/cloudflare v0.0.109
 	webtyp.com/components v0.9.7
-	webtyp.com/crud v0.1.1
+	webtyp.com/crud v0.1.2
 	webtyp.com/crypto v0.0.34
 	webtyp.com/css v0.4.54
 	webtyp.com/ddl v0.0.70
@@ -18,24 +18,24 @@ require (
 	webtyp.com/events v0.1.25
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.6
-	webtyp.com/form v0.4.108
+	webtyp.com/form v0.4.112
 	webtyp.com/github v0.0.12
 	webtyp.com/goflare v0.6.6
-	webtyp.com/html v0.0.42
+	webtyp.com/html v0.0.44
 	webtyp.com/json v0.5.40
-	webtyp.com/jwt v0.1.60
+	webtyp.com/jwt v0.1.61
 	webtyp.com/lang v0.1.30
 	webtyp.com/layout v0.4.1
 	webtyp.com/model v0.3.2
-	webtyp.com/orm v0.12.88
+	webtyp.com/orm v0.13.0
 	webtyp.com/rbac v0.0.101
 	webtyp.com/router v0.5.32
 	webtyp.com/securityevent v0.0.16
 	webtyp.com/server v0.2.182
 	webtyp.com/sqlt v0.0.37
-	webtyp.com/storage v0.2.18
+	webtyp.com/storage v0.3.0
 	webtyp.com/svg v0.3.56
-	webtyp.com/time v0.6.10
+	webtyp.com/time v0.7.0
 	webtyp.com/unixid v0.3.9
 	webtyp.com/user v0.3.38
 	webtyp.com/webauthn v0.1.36
@@ -74,7 +74,7 @@ require (
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.22 // indirect
 	webtyp.com/device v0.1.8 // indirect
-	webtyp.com/document v0.0.7 // indirect
+	webtyp.com/document v0.1.0 // indirect
 	webtyp.com/escape v0.1.2 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
@@ -84,8 +84,8 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.69 // indirect
-	webtyp.com/image v0.1.40 // indirect
-	webtyp.com/input v0.2.25 // indirect
+	webtyp.com/image v0.1.41 // indirect
+	webtyp.com/input v0.2.26 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/jsvalue v0.1.29 // indirect
 	webtyp.com/keyring v0.2.19 // indirect
@@ -99,5 +99,5 @@ require (
 	webtyp.com/sitec v0.2.173 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.21 // indirect
-	webtyp.com/view v0.7.1 // indirect
+	webtyp.com/view v0.7.3 // indirect
 )
