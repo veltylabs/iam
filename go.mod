@@ -32,7 +32,7 @@ require (
 	webtyp.com/router v0.5.35
 	webtyp.com/securityevent v0.0.19
 	webtyp.com/server v0.2.193
-	webtyp.com/sqlt v0.1.2
+	webtyp.com/sqlt v0.1.3
 	webtyp.com/storage v0.3.2
 	webtyp.com/svg v0.3.61
 	webtyp.com/time v0.7.3
