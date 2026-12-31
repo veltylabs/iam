@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/access v0.0.132
-	webtyp.com/auth v0.0.265
+	webtyp.com/auth v0.0.266
 	webtyp.com/base64 v0.0.7
 	webtyp.com/cloudflare v0.0.109
 	webtyp.com/components v0.9.7
@@ -18,7 +18,7 @@ require (
 	webtyp.com/events v0.1.25
 	webtyp.com/fetch v0.1.36
 	webtyp.com/fmt v1.0.6
-	webtyp.com/form v0.4.116
+	webtyp.com/form v0.4.117
 	webtyp.com/github v0.0.13
 	webtyp.com/goflare v0.6.6
 	webtyp.com/html v0.0.46
@@ -84,19 +84,19 @@ require (
 	webtyp.com/gobuild v0.0.29 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
 	webtyp.com/icons v0.0.74 // indirect
-	webtyp.com/image v0.1.45 // indirect
+	webtyp.com/image v0.1.46 // indirect
 	webtyp.com/input v0.2.27 // indirect
 	webtyp.com/js v0.1.15 // indirect
 	webtyp.com/jsvalue v0.1.30 // indirect
 	webtyp.com/keyring v0.2.20 // indirect
 	webtyp.com/minify/v2 v2.25.1 // indirect
-	webtyp.com/modfind v0.0.12 // indirect
+	webtyp.com/modfind v0.0.13 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/palette v0.0.67 // indirect
 	webtyp.com/preferences v0.0.49 // indirect
 	webtyp.com/pwa v0.3.6 // indirect
 	webtyp.com/rpc v0.2.76 // indirect
-	webtyp.com/sitec v0.2.178 // indirect
+	webtyp.com/sitec v0.2.179 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/update v0.0.22 // indirect
 	webtyp.com/view v0.7.7 // indirect
