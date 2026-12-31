@@ -31,7 +31,7 @@ require (
 	webtyp.com/rbac v0.0.103
 	webtyp.com/router v0.5.34
 	webtyp.com/securityevent v0.0.18
-	webtyp.com/server v0.2.188
+	webtyp.com/server v0.2.189
 	webtyp.com/sqlt v0.1.1
 	webtyp.com/storage v0.3.1
 	webtyp.com/svg v0.3.59
